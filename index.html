@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Mengenal Pandawa Lima — Kelompok 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="game-viewport" id="gameViewport">
+    <!-- Latar belakang utama sesuai gambar Taman Candi -->
+    <div class="bg-scene" aria-hidden="true"></div>
+    <div class="bg-scrim" id="bgScrim" aria-hidden="true"></div>
+
+    <!-- HUD / Bilah Atas (tampil pada slide 2-20) -->
+    <header class="top-hud hidden" id="topHud">
+      <div class="hud-left">
+        <button class="hud-btn home-btn" id="btnHome" title="Kembali ke Menu Utama">
+          <span class="hud-icon">🏠</span>
+          <span class="hud-label">BERANDA</span>
+        </button>
+        <div class="slide-badge" id="slideBadge">Halaman 2 / 20</div>
+      </div>
+
+      <div class="hud-center">
+        <span class="hud-slide-title" id="hudSlideTitle">Menu Utama</span>
+      </div>
+
+      <div class="hud-right">
+        <button class="hud-btn audio-btn" id="btnNarration" title="Dengarkan atau hentikan narasi audio">
+          <span class="hud-icon" id="narrationIcon">🔊</span>
+          <span class="hud-label" id="narrationLabel">Narasi</span>
+        </button>
+        <button class="hud-btn music-btn" id="btnMusic" title="Nyalakan atau matikan musik gamelan lembut">
+          <span class="hud-icon">🎵</span>
+          <span class="hud-label" id="musicLabel">Musik: Mati</span>
+        </button>
+        <button class="hud-btn sfx-btn" id="btnSfx" title="Nyalakan atau matikan efek suara">
+          <span class="hud-icon" id="sfxIcon">🔔</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Area Konten Utama -->
+    <main class="stage-container" id="stageContainer" aria-live="polite"></main>
+
+    <!-- Bilah Navigasi Bawah (tampil pada slide 3-20) -->
+    <footer class="bottom-nav hidden" id="bottomNav">
+      <button class="nav-btn prev-btn" id="btnPrev">
+        <span>⬅️</span> KEMBALI
+      </button>
+      <div class="progress-dots" id="progressDots" aria-label="Progres halaman"></div>
+      <button class="nav-btn next-btn" id="btnNext">
+        BERIKUTNYA <span>➡️</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Modal Info / Umpan Balik / Selesai -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

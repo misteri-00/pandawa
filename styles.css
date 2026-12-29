@@ -1,0 +1,1403 @@
+/* ==========================================================================
+   Petualangan Mengenal Pandawa Lima — Stylesheet
+   ========================================================================== */
+
+:root {
+  --wood-dark: #5c2d0c;
+  --wood-mid: #8b4513;
+  --wood-gold: #e0911b;
+  --gold-bright: #ffd54f;
+  --parchment: #fffaf0;
+  --parchment-warm: #fef0d1;
+  --ink: #3a200c;
+  --ink-soft: #634125;
+  --green-leaf: #2e8b57;
+  --green-bright: #3cb371;
+  --red-accent: #d9381e;
+  --blue-accent: #1e78c8;
+  --shadow-soft: 0 10px 28px rgba(45, 22, 6, 0.28);
+  --shadow-btn: 0 5px 0 #7a3e08, 0 8px 16px rgba(0, 0, 0, 0.22);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background-color: #2b5876;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: "Fredoka", "Nunito", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Viewport & Background (Taman Candi)
+   ========================================================================== */
+
+.game-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url("images/02_Background_Taman_Candi_Tanpa_Papan.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.bg-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at center, rgba(255, 248, 225, 0.12) 0%, rgba(28, 16, 6, 0.35) 100%);
+  transition: background 0.3s ease;
+  pointer-events: none;
+}
+
+.bg-scrim.cover-mode {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.08) 70%, rgba(20, 12, 4, 0.25) 100%);
+}
+
+/* ==========================================================================
+   Top HUD
+   ========================================================================== */
+
+.top-hud {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: linear-gradient(180deg, rgba(92, 45, 12, 0.92) 0%, rgba(122, 62, 16, 0.88) 100%);
+  border-bottom: 3px solid var(--wood-gold);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  color: #fff;
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hud-center {
+  flex: 1;
+  text-align: center;
+  min-width: 140px;
+}
+
+.hud-slide-title {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 2px solid #ffe082;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffca28 0%, #f59e0b 100%);
+  color: var(--wood-dark);
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #9a5b04;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.hud-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.hud-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #9a5b04;
+}
+
+.hud-btn.active-audio {
+  background: linear-gradient(180deg, #66bb6a 0%, #2e7d32 100%);
+  color: #fff;
+  border-color: #c8e6c9;
+  box-shadow: 0 3px 0 #1b5e20;
+}
+
+.slide-badge {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 224, 130, 0.5);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff8e1;
+}
+
+/* ==========================================================================
+   Main Stage Container
+   ========================================================================== */
+
+.stage-container {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.stage-container.is-cover {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* ==========================================================================
+   SLIDE 1: Cover Screen (Proporsi Kanvas 16:9 Presisi)
+   ========================================================================== */
+
+.cover-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cover-canvas {
+  position: relative;
+  width: min(98vw, 174vh);
+  aspect-ratio: 16 / 9;
+}
+
+.cover-title-board {
+  position: absolute;
+  top: 1.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 48%;
+  aspect-ratio: 2172 / 724;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.32));
+}
+
+.cover-group-img {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  height: 56%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.36));
+}
+
+.plaque-kelompok {
+  position: absolute;
+  bottom: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: 23%;
+  aspect-ratio: 1141 / 397;
+  height: auto;
+  background-image: url("images/02_Papan_Kelompok.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3.5%;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.32));
+}
+
+.plaque-kelompok .plaque-main {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(0.85rem, min(1.8vw, 3.1vh), 1.5rem);
+  font-weight: 700;
+  color: var(--wood-dark);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.btn-mulai-img {
+  position: absolute;
+  bottom: 2.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: 26%;
+  aspect-ratio: 794 / 347;
+  height: auto;
+  border: none;
+  background: transparent;
+  background-image: url("images/03_Tombol_Kuning_Kosong.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5%;
+  padding: 0 4% 0.6%;
+  cursor: pointer;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.38));
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.btn-mulai-img:hover {
+  transform: translateX(-50%) scale(1.05) translateY(-2px);
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.42)) brightness(1.04);
+}
+
+.btn-mulai-img:active {
+  transform: translateX(-50%) scale(0.97) translateY(2px);
+}
+
+.btn-mulai-img .play-tri {
+  height: 46%;
+  width: auto;
+  object-fit: contain;
+}
+
+.btn-mulai-img .mulai-word {
+  height: 46%;
+  width: auto;
+  object-fit: contain;
+}
+
+.cover-audio-hint {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 15;
+  background: rgba(92, 45, 12, 0.88);
+  color: #fff8e1;
+  border: 2px solid var(--wood-gold);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   SLIDE 2: Menu Utama
+   ========================================================================== */
+
+.menu-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-header-banner {
+  width: clamp(230px, 26vw, 340px);
+  max-width: 82vw;
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 340px));
+  gap: 10px 20px;
+  width: 100%;
+  justify-content: center;
+}
+
+.menu-img-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+}
+
+.menu-img-btn img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.menu-img-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.38)) brightness(1.04);
+}
+
+.menu-img-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.menu-visited-badge {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  background: var(--green-leaf);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.menu-quick-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(255, 250, 236, 0.92);
+  border: 2.5px solid var(--wood-gold);
+  border-radius: 999px;
+  padding: 8px 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.quick-pill {
+  border: 2px solid var(--wood-gold);
+  background: var(--parchment-warm);
+  color: var(--wood-dark);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.quick-pill:hover {
+  background: var(--gold-bright);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Parchment Content Board (Slides 3–20)
+   ========================================================================== */
+
+.parchment-board {
+  width: 100%;
+  background: linear-gradient(180deg, rgba(255, 251, 240, 0.96) 0%, rgba(254, 242, 214, 0.95) 100%);
+  border: 5px solid var(--wood-gold);
+  outline: 3px solid var(--wood-dark);
+  border-radius: var(--radius-lg);
+  padding: 22px 26px;
+  box-shadow: var(--shadow-soft);
+  animation: boardFadeIn 0.28s ease-out;
+}
+
+.board-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  border-bottom: 3px dashed rgba(139, 69, 19, 0.28);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.board-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  color: var(--wood-dark);
+}
+
+.board-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.subnav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.subnav-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--wood-gold);
+  background: #fff;
+  color: var(--wood-dark);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.subnav-pill.active {
+  background: var(--wood-dark);
+  color: var(--gold-bright);
+  border-color: var(--wood-dark);
+}
+
+/* ==========================================================================
+   Shared Cards, Buttons, Grids
+   ========================================================================== */
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.info-box {
+  background: #fff;
+  border: 2px solid rgba(224, 145, 27, 0.45);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: 0 4px 10px rgba(92, 45, 12, 0.08);
+}
+
+.game-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 2px solid #ffe082;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffca28 0%, #f59e0b 100%);
+  color: var(--wood-dark);
+  font-family: "Fredoka", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #9a5b04;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.game-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+.game-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #9a5b04;
+}
+
+.game-btn.secondary {
+  background: linear-gradient(180deg, #fff 0%, #f3e5cc 100%);
+  border-color: var(--wood-gold);
+  box-shadow: 0 4px 0 #b87a14;
+}
+
+.game-btn.green {
+  background: linear-gradient(180deg, #66bb6a 0%, #2e7d32 100%);
+  color: #fff;
+  border-color: #c8e6c9;
+  box-shadow: 0 4px 0 #1b5e20;
+}
+
+.feedback-banner {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.feedback-banner.success {
+  background: #e8f5e9;
+  border: 2px solid #4caf50;
+  color: #1b5e20;
+}
+
+.feedback-banner.error {
+  background: #ffebee;
+  border: 2px solid #ef5350;
+  color: #b71c1c;
+}
+
+.feedback-banner.info {
+  background: #fff8e1;
+  border: 2px solid #ffb300;
+  color: #5c2d0c;
+}
+
+/* ==========================================================================
+   Slide 3: Petunjuk Penggunaan
+   ========================================================================== */
+
+.guide-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.guide-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 2px solid rgba(224, 145, 27, 0.45);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-weight: 700;
+}
+
+.guide-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--parchment-warm);
+  border: 2px solid var(--wood-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Slide 4 & 6: Wayang Stage (SVG + Interactive Hotspots)
+   ========================================================================== */
+
+.wayang-stage-box {
+  background: linear-gradient(180deg, #3e2723 0%, #5d4037 100%);
+  border: 4px solid var(--wood-gold);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  color: #fff8e1;
+  text-align: center;
+}
+
+.hotspot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.hotspot-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--gold-bright);
+  background: rgba(255, 213, 79, 0.2);
+  color: #fff8e1;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hotspot-btn.active,
+.hotspot-btn:hover {
+  background: var(--gold-bright);
+  color: var(--wood-dark);
+}
+
+/* ==========================================================================
+   Slide 5: Tujuan Pembelajaran
+   ========================================================================== */
+
+.tujuan-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tujuan-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid var(--wood-gold);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.tujuan-card:hover {
+  transform: translateX(4px);
+  background: var(--parchment-warm);
+}
+
+.tujuan-card.locked {
+  background: rgba(255, 255, 255, 0.65);
+  border-style: dashed;
+}
+
+.tujuan-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--wood-dark);
+  color: var(--gold-bright);
+  font-family: "Fredoka", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Slide 7 & 14: 5 Pandawa Lineup
+   ========================================================================== */
+
+.pandawa-lineup {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.pandawa-card {
+  background: #fff;
+  border: 3px solid var(--wood-gold);
+  border-radius: 18px;
+  padding: 10px 8px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pandawa-card:hover,
+.pandawa-card.selected {
+  transform: translateY(-6px);
+  border-color: var(--red-accent);
+  box-shadow: 0 10px 20px rgba(92, 45, 12, 0.22);
+  background: #fffdf5;
+}
+
+.pandawa-card img {
+  height: clamp(110px, 19vh, 148px);
+  width: auto;
+  object-fit: contain;
+}
+
+.pandawa-card h3 {
+  margin: 6px 0 2px;
+  font-size: 1.08rem;
+  color: var(--wood-dark);
+}
+
+.pandawa-card .aka {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.pandawa-card .trait-chip {
+  margin-top: 6px;
+  background: var(--parchment-warm);
+  border: 1.5px solid var(--wood-gold);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--wood-dark);
+}
+
+/* ==========================================================================
+   Slide 8: Family Tree
+   ========================================================================== */
+
+.family-tree-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.parents-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.parent-node {
+  background: #fff;
+  border: 3px solid var(--wood-gold);
+  border-radius: 16px;
+  padding: 10px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  min-width: 170px;
+}
+
+.parent-node.active,
+.parent-node:hover {
+  background: var(--gold-bright);
+  border-color: var(--wood-dark);
+  transform: scale(1.04);
+}
+
+.children-branches {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  width: 100%;
+}
+
+.branch-box {
+  background: rgba(255, 255, 255, 0.85);
+  border: 3px solid rgba(224, 145, 27, 0.5);
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.branch-box.highlighted {
+  border-color: var(--red-accent);
+  background: #fffdf2;
+  box-shadow: 0 0 0 4px rgba(217, 56, 30, 0.18);
+}
+
+.branch-avatars {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.mini-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.mini-avatar img {
+  height: clamp(66px, 12vh, 86px);
+  width: auto;
+}
+
+/* ==========================================================================
+   Slides 9–13: Character Spotlight
+   ========================================================================== */
+
+.character-spotlight {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+.char-portrait-box {
+  background: radial-gradient(circle, #fff8e1 0%, #ffe082 100%);
+  border: 4px solid var(--wood-gold);
+  border-radius: 22px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 8px 18px rgba(92, 45, 12, 0.18);
+}
+
+.char-portrait-box img {
+  height: clamp(170px, 28vh, 225px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+}
+
+.keyword-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.keyword-chip {
+  background: var(--wood-dark);
+  color: var(--gold-bright);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+}
+
+.teladan-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.teladan-list li {
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.mini-question-box {
+  margin-top: 14px;
+  background: #fff8e1;
+  border: 2.5px solid var(--wood-gold);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.mini-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   Slide 15: Story Sequence
+   ========================================================================== */
+
+.story-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.story-scene-card {
+  background: #fff;
+  border: 2px solid var(--wood-gold);
+  border-radius: 14px;
+  padding: 10px;
+  font-size: 0.86rem;
+}
+
+.story-scene-num {
+  display: inline-block;
+  background: var(--wood-dark);
+  color: var(--gold-bright);
+  font-family: "Fredoka", sans-serif;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.78rem;
+  margin-bottom: 6px;
+}
+
+.sequence-builder {
+  background: #fff;
+  border: 2.5px dashed var(--wood-gold);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.sequence-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.seq-chip {
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--wood-gold);
+  background: var(--parchment-warm);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.seq-chip:hover {
+  transform: translateY(-2px);
+}
+
+.seq-chip.placed {
+  background: var(--green-leaf);
+  color: #fff;
+  border-color: #1b5e20;
+}
+
+/* ==========================================================================
+   Slide 16: Nilai-Nilai Keteladanan
+   ========================================================================== */
+
+.nilai-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.nilai-card {
+  background: #fff;
+  border: 2.5px solid var(--wood-gold);
+  border-radius: 16px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.nilai-card:hover,
+.nilai-card.active {
+  background: #fff8e1;
+  border-color: var(--red-accent);
+  transform: translateY(-3px);
+}
+
+.nilai-card h4 {
+  margin: 4px 0;
+  font-family: "Fredoka", sans-serif;
+  color: var(--wood-dark);
+}
+
+/* ==========================================================================
+   Slide 17: Ayo Bermain (Matching Game)
+   ========================================================================== */
+
+.match-game-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.match-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.match-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fff;
+  border: 3px solid var(--wood-gold);
+  border-radius: 16px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.match-hero-row.selected {
+  border-color: var(--blue-accent);
+  background: #e3f2fd;
+  transform: scale(1.02);
+}
+
+.match-hero-row.correct {
+  border-color: var(--green-leaf);
+  background: #e8f5e9;
+}
+
+.match-hero-row.wrong {
+  border-color: var(--red-accent);
+  background: #ffebee;
+}
+
+.match-hero-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.match-hero-info img {
+  height: 46px;
+  width: auto;
+}
+
+.match-drop-slot {
+  min-width: 170px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 2px dashed var(--wood-gold);
+  background: var(--parchment);
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.match-drop-slot.filled {
+  border-style: solid;
+  background: var(--gold-bright);
+  color: var(--wood-dark);
+}
+
+.trait-bank-btn {
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 3px solid var(--wood-gold);
+  background: #fff;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1rem;
+  color: var(--wood-dark);
+  text-align: left;
+  cursor: grab;
+  transition: all 0.15s ease;
+}
+
+.trait-bank-btn:hover:not(:disabled) {
+  background: var(--parchment-warm);
+  transform: translateX(4px);
+}
+
+.trait-bank-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ==========================================================================
+   Slide 18 & 19: Quiz & Results
+   ========================================================================== */
+
+.quiz-progress-bar {
+  width: 100%;
+  height: 14px;
+  background: rgba(92, 45, 12, 0.15);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffca28 0%, #4caf50 100%);
+  transition: width 0.3s ease;
+}
+
+.quiz-question-text {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.25rem;
+  color: var(--wood-dark);
+  margin: 0 0 14px;
+}
+
+.quiz-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.quiz-opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  border: 3px solid var(--wood-gold);
+  background: #fff;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.quiz-opt-btn:hover:not(:disabled) {
+  background: var(--parchment-warm);
+  transform: translateY(-2px);
+}
+
+.quiz-opt-btn.opt-correct {
+  background: #e8f5e9;
+  border-color: #2e7d32;
+  color: #1b5e20;
+}
+
+.quiz-opt-btn.opt-wrong {
+  background: #ffebee;
+  border-color: #c62828;
+  color: #b71c1c;
+}
+
+.opt-letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--wood-dark);
+  color: var(--gold-bright);
+  font-family: "Fredoka", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.score-trophy-card {
+  text-align: center;
+  background: radial-gradient(circle, #fffde7 0%, #ffe082 100%);
+  border: 4px solid var(--wood-gold);
+  border-radius: 22px;
+  padding: 18px;
+}
+
+.big-score {
+  font-family: "Fredoka", sans-serif;
+  font-size: 3.4rem;
+  color: var(--wood-dark);
+  line-height: 1;
+  margin: 6px 0;
+}
+
+.reflection-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 2px solid var(--wood-gold);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-top: 4px;
+  background: #fff;
+}
+
+/* ==========================================================================
+   Slide 20: Profil Penyusun & Penutup
+   ========================================================================== */
+
+.closing-wave-row {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.closing-group-img {
+  height: clamp(145px, 26vh, 215px);
+  width: auto;
+  max-width: 90%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+  animation: waveBob 2.8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Bottom Navigation
+   ========================================================================== */
+
+.bottom-nav {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 24px 14px;
+  background: linear-gradient(0deg, rgba(92, 45, 12, 0.9) 0%, rgba(92, 45, 12, 0) 100%);
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border: 2.5px solid #ffe082;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffca28 0%, #f59e0b 100%);
+  color: var(--wood-dark);
+  font-family: "Fredoka", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #9a5b04;
+  transition: transform 0.12s ease;
+}
+
+.nav-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.progress-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+
+.p-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--wood-gold);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.p-dot.active {
+  background: var(--gold-bright);
+  transform: scale(1.35);
+}
+
+.p-dot.visited {
+  background: #81c784;
+}
+
+/* ==========================================================================
+   Modal
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(20, 10, 4, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  background: var(--parchment);
+  border: 5px solid var(--wood-gold);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+  animation: boardFadeIn 0.22s ease-out;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--wood-dark);
+  background: var(--gold-bright);
+  color: var(--wood-dark);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Animations & Responsive
+   ========================================================================== */
+
+@keyframes heroPopIn {
+  from { opacity: 0; transform: translateY(28px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes boardFadeIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes waveBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+@media (max-width: 900px) {
+  .pandawa-lineup { grid-template-columns: repeat(3, 1fr); }
+  .story-steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .nilai-grid { grid-template-columns: repeat(2, 1fr); }
+  .two-col,
+  .character-spotlight,
+  .match-game-layout,
+  .children-branches,
+  .quiz-options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cover-canvas {
+    width: 96vw;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .cover-title-board,
+  .cover-group-img,
+  .plaque-kelompok,
+  .btn-mulai-img {
+    position: static;
+    transform: none;
+  }
+  .cover-title-board { width: 88vw; }
+  .cover-group-img { width: 92vw; height: auto; }
+  .plaque-kelompok { width: 58vw; margin-top: -18px; }
+  .btn-mulai-img { width: 64vw; }
+  .btn-mulai-img:hover,
+  .btn-mulai-img:active { transform: scale(1.03); }
+  .menu-grid { grid-template-columns: 1fr; max-width: 340px; }
+  .pandawa-lineup { grid-template-columns: repeat(2, 1fr); }
+  .nilai-grid { grid-template-columns: 1fr; }
+  .hud-center { display: none; }
+  .parchment-board { padding: 16px; }
+}
