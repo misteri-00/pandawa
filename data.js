@@ -370,10 +370,10 @@ const PANDAWA_DATA = {
   },
 
   kelompok7Members: [
-    "Anggota 1 (Silakan isi nama)",
-    "Anggota 2 (Silakan isi nama)",
-    "Anggota 3 (Silakan isi nama)",
-    "Anggota 4 (Silakan isi nama)",
-    "Anggota 5 (Silakan isi nama)"
+    "Diah Nur Familati (23120433)",
+    "Kaisa Kamila Najwa (23120474)",
+    "Muskhoriyah azahra (23120464)",
+    "Nafa Wulan Sabrina (23120434)",
+    "Naya Sani Fahira (23120438)"
   ]
 };
