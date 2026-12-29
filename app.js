@@ -463,31 +463,19 @@
 
   function renderWayangSvg(activePart) {
     return `
-      <svg viewBox="0 0 420 210" width="100%" style="max-width:420px; height:auto; border-radius:12px; background:#2b190e;">
-        <!-- Kelir (Layar Putih) -->
-        <rect x="45" y="18" width="330" height="145" rx="8" fill="#fff8e1" stroke="${activePart === "kelir" ? "#ffca28" : "#d7ccc8"}" stroke-width="${activePart === "kelir" ? "5" : "3"}" />
-        <!-- Cahaya Blencong -->
-        <circle cx="210" cy="50" r="55" fill="rgba(255, 213, 79, 0.25)" />
-        <!-- Batang Pisang (Debog) -->
-        <rect x="45" y="155" width="330" height="18" rx="4" fill="#6d4c41" />
-        <!-- Tokoh Wayang Kulit Kiri & Kanan -->
-        <g transform="translate(130, 58)" stroke="${activePart === "wayang" ? "#ff5722" : "#3e2723"}" stroke-width="2">
-          <path d="M25,10 C35,10 42,22 38,34 L48,55 L34,60 L38,95 L12,95 L16,60 L2,55 L12,34 C8,22 15,10 25,10 Z" fill="#ffb300" />
-          <circle cx="25" cy="22" r="8" fill="#ffe082" />
-          <line x1="25" y1="95" x2="25" y2="112" stroke="#ffd54f" stroke-width="3" />
-        </g>
-        <g transform="translate(240, 54)" stroke="${activePart === "wayang" ? "#ff5722" : "#3e2723"}" stroke-width="2">
-          <path d="M25,8 C36,8 44,20 40,34 L52,58 L36,64 L40,98 L10,98 L14,64 L0,58 L12,34 C8,20 14,8 25,8 Z" fill="#d84315" />
-          <circle cx="25" cy="21" r="8" fill="#ffccbc" />
-          <line x1="25" y1="98" x2="25" y2="115" stroke="#ffd54f" stroke-width="3" />
-        </g>
-        <!-- Dalang -->
-        <g transform="translate(185, 148)">
-          <circle cx="25" cy="18" r="13" fill="#4e342e" stroke="${activePart === "dalang" ? "#ffca28" : "none"}" stroke-width="3" />
-          <path d="M6,58 C6,38 44,38 44,58 Z" fill="#3e2723" stroke="${activePart === "dalang" ? "#ffca28" : "none"}" stroke-width="3" />
-          <text x="25" y="54" text-anchor="middle" fill="#ffd54f" font-size="10" font-weight="bold">DALANG</text>
-        </g>
-      </svg>
+      <div class="wayang-kelir-scene">
+        <div class="wayang-kelir-screen ${activePart === "kelir" ? "highlight-kelir" : ""}">
+          <div class="wayang-blencong-glow"></div>
+          <div class="wayang-figures-row ${activePart === "wayang" ? "highlight-wayang" : ""}">
+            <img class="wayang-fig-img" src="images/1.png" alt="Tokoh Wayang 1" />
+            <img class="wayang-fig-img" src="images/2.png" alt="Tokoh Wayang 2" />
+          </div>
+          <div class="wayang-debog"></div>
+        </div>
+        <div class="wayang-dalang-pill ${activePart === "dalang" ? "highlight-dalang" : ""}">
+          🎭 Dalang (Memainkan &amp; Menggerakkan Wayang)
+        </div>
+      </div>
     `;
   }
 
