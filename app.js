@@ -474,24 +474,7 @@
         </div>
 
         <div class="wayang-dalang-area ${activePart === "dalang" ? "highlight-dalang" : ""}">
-          <svg class="wayang-dalang-svg" viewBox="0 0 140 86" width="120" height="74" aria-label="Ilustrasi Dalang">
-            <!-- Bahu & Beskap Dalang -->
-            <path d="M28,84 C28,56 48,48 70,48 C92,48 112,56 112,84 Z" fill="#4e342e" stroke="#ffd54f" stroke-width="2.5"/>
-            <path d="M62,48 L70,66 L78,48" fill="#8d6e63"/>
-            <!-- Tangan Menggerakkan Wayang -->
-            <path d="M36,64 L16,38" stroke="#e0ac69" stroke-width="7" stroke-linecap="round"/>
-            <path d="M104,64 L124,38" stroke="#e0ac69" stroke-width="7" stroke-linecap="round"/>
-            <line x1="16" y1="38" x2="12" y2="14" stroke="#ffd54f" stroke-width="3" stroke-linecap="round"/>
-            <line x1="124" y1="38" x2="128" y2="14" stroke="#ffd54f" stroke-width="3" stroke-linecap="round"/>
-            <!-- Kepala & Blangkon -->
-            <circle cx="70" cy="30" r="15" fill="#e0ac69" stroke="#3e2723" stroke-width="2"/>
-            <path d="M53,27 C53,12 87,12 87,27 C81,22 59,22 53,27 Z" fill="#6d4c41" stroke="#ffd54f" stroke-width="2"/>
-            <circle cx="84" cy="24" r="5" fill="#5d4037" stroke="#ffd54f" stroke-width="1.5"/>
-            <!-- Wajah -->
-            <circle cx="65" cy="30" r="1.8" fill="#2c1810"/>
-            <circle cx="75" cy="30" r="1.8" fill="#2c1810"/>
-            <path d="M65,36 Q70,40 75,36" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+          <img class="wayang-dalang-img" src="images/Dalang.png" alt="Dalang" />
           <div class="wayang-dalang-pill">
             🎭 Dalang (Memainkan &amp; Menggerakkan Wayang)
           </div>
