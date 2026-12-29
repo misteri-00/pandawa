@@ -694,25 +694,43 @@ h1, h2, h3, .font-display {
   border-top: 2px solid #4e342e;
 }
 
+.wayang-dalang-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: -18px;
+  position: relative;
+  z-index: 3;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.wayang-dalang-svg {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+}
+
+.wayang-dalang-area.highlight-dalang {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 12px rgba(255, 213, 79, 0.85));
+}
+
 .wayang-dalang-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 5px 14px;
   border-radius: 999px;
-  background: rgba(30, 16, 8, 0.72);
-  border: 2px solid rgba(255, 213, 79, 0.45);
+  background: rgba(30, 16, 8, 0.85);
+  border: 2px solid rgba(255, 213, 79, 0.5);
   color: #fff8e1;
   font-family: "Fredoka", sans-serif;
-  font-size: 0.88rem;
-  transition: all 0.2s ease;
+  font-size: 0.86rem;
 }
 
-.wayang-dalang-pill.highlight-dalang {
+.wayang-dalang-area.highlight-dalang .wayang-dalang-pill {
   background: var(--gold-bright);
   color: var(--wood-dark);
   border-color: #fff;
-  transform: scale(1.04);
 }
 
 .hotspot-row {
