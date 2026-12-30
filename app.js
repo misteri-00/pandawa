@@ -26,7 +26,9 @@
     // Slide 14: Mini match
     miniMatchHero: null,
     miniMatchResult: null,
-    // Slide 15: Urutan Kisah Perjalanan
+    // Slide 15: Kisah Perjalanan (Mode Cerita & Susun Urutan)
+    storyTab: "read",
+    storyChapter: 1,
     storyPool: [],
     storyPlaced: [],
     storyFeedback: null,
@@ -923,116 +925,269 @@
 
   function renderSlide15() {
     const fb = state.storyFeedback;
+    const chIdx = Math.max(1, Math.min(5, state.storyChapter));
+    const activeEvent = PANDAWA_DATA.storyEvents.find((e) => e.order === chIdx) || PANDAWA_DATA.storyEvents[0];
+    const isReadTab = state.storyTab === "read";
+
     stage.innerHTML = `
       <section class="parchment-board">
         <div class="board-header">
           <div>
             <h1 class="board-title">KISAH PERJALANAN PANDAWA LIMA</h1>
-            <p class="board-subtitle">Simak alur cerita, lalu susun urutan peristiwanya dengan benar!</p>
+            <p class="board-subtitle">Baca cerita langkah demi langkah, lalu coba susun urutannya!</p>
+          </div>
+          <div class="story-mode-tabs">
+            <button class="story-tab-btn ${isReadTab ? "active" : ""}" id="tabStoryRead">
+              📖 1. Baca Cerita
+            </button>
+            <button class="story-tab-btn ${!isReadTab ? "active" : ""}" id="tabStoryGame">
+              🧩 2. Susun Urutan
+            </button>
           </div>
         </div>
 
-        <div class="story-steps-grid">
-          ${PANDAWA_DATA.storyEvents
-            .map(
-              (ev) => `
-            <div class="story-scene-card">
-              <span class="story-scene-num">Bagian ${ev.order}</span>
-              <p style="margin:0; font-weight:700;">${ev.detail}</p>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-
-        <div class="sequence-builder">
-          <strong>🧩 Permainan Urutan Peristiwa:</strong> Klik kartu di bawah secara berurutan dari peristiwa ke-1 sampai ke-5!
-          <div class="sequence-slots">
-            ${state.storyPool
+        ${
+          isReadTab
+            ? `
+          <div class="story-stepper">
+            ${PANDAWA_DATA.storyEvents
               .map(
                 (ev) => `
-              <button class="seq-chip" data-pick-story="${ev.order}">${ev.shortTitle}</button>
+              <button class="story-step-pill ${ev.order === chIdx ? "active" : ""}" data-story-ch="${ev.order}">
+                <span>${ev.icon}</span>
+                <span>Babak ${ev.order}</span>
+              </button>
             `
               )
               .join("")}
           </div>
 
-          <div style="margin-top:8px;">
-            <strong>Urutan pilihanmu:</strong>
-            <div class="sequence-slots">
-              ${
-                state.storyPlaced.length === 0
-                  ? '<span style="color:var(--ink-soft); font-weight:700;">(Belum ada kartu dipilih)</span>'
-                  : state.storyPlaced
-                      .map(
-                        (ev, i) => `
-                    <span class="seq-chip placed">${i + 1}. ${ev.shortTitle}</span>
-                  `
-                      )
-                      .join("")
-              }
+          <div class="story-reader-card">
+            <div class="story-reader-icon">${activeEvent.icon}</div>
+            <div class="story-reader-body">
+              <span class="story-scene-num">Babak ${activeEvent.order} dari 5</span>
+              <h2 class="story-reader-title">${activeEvent.headline}</h2>
+              <p class="story-reader-text">${activeEvent.detail}</p>
+              <div class="story-reader-actions">
+                <button class="game-btn secondary" id="btnStorySpeak">🔊 Bacakan Babak Ini</button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="game-btn secondary" id="btnStoryPrevCh" ${chIdx === 1 ? "disabled" : ""}>⬅️ Babak Sebelumnya</button>
+                  ${
+                    chIdx < 5
+                      ? `<button class="game-btn" id="btnStoryNextCh">Babak Berikutnya ➡️</button>`
+                      : `<button class="game-btn green" id="btnGoStoryGame">🧩 Mulai Susun Urutan ➡️</button>`
+                  }
+                </div>
+              </div>
             </div>
           </div>
 
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
-            <button class="game-btn" id="btnCheckStory">✅ Cek Urutan</button>
-            <button class="game-btn secondary" id="btnResetStory">🔄 Ulangi</button>
+          <div class="feedback-banner info" style="margin-top:12px;">
+            💡 <span><strong>Pesan Cerita:</strong> Kisah ini mengingatkan kita bahwa keserakahan, ketidakadilan, dan perselisihan dapat membawa banyak kesulitan.</span>
           </div>
+        `
+            : `
+          <div class="sequence-builder">
+            <div class="seq-guide-bar">
+              <span><strong>Cara Bermain:</strong> Klik kartu pilihan di kiri sesuai urutan cerita (1 → 5). Jika salah, klik kartu di sebelah kanan untuk mengembalikannya.</span>
+              <button class="game-btn secondary" id="btnHintStory" style="padding:6px 14px; font-size:0.88rem;">💡 Petunjuk</button>
+            </div>
 
-          ${
-            fb
-              ? `<div class="feedback-banner ${fb.ok ? "success" : "error"}">
-                  <span>${fb.ok ? "🎉" : "💡"}</span><span>${fb.msg}</span>
-                 </div>`
-              : ""
-          }
-        </div>
+            <div class="seq-columns">
+              <div class="seq-col-box">
+                <strong>📦 Pilihan Peristiwa (Klik untuk memilih):</strong>
+                <div class="seq-list">
+                  ${
+                    state.storyPool.length === 0
+                      ? '<span class="seq-empty-note">Semua kartu sudah dipindahkan ke urutan! Tekan <strong>Cek Urutan</strong> di bawah.</span>'
+                      : state.storyPool
+                          .map(
+                            (ev) => `
+                        <button class="seq-card-btn" data-pick-story="${ev.order}">
+                          <span class="seq-card-icon">${ev.icon}</span>
+                          <span>${ev.shortTitle}</span>
+                        </button>
+                      `
+                          )
+                          .join("")
+                  }
+                </div>
+              </div>
+
+              <div class="seq-col-box">
+                <strong>📋 Urutan Ceritamu (Klik untuk batal):</strong>
+                <div class="seq-list">
+                  ${
+                    state.storyPlaced.length === 0
+                      ? '<span class="seq-empty-note">Belum ada yang dipilih. Mulai dari peristiwa ke-1 ya!</span>'
+                      : state.storyPlaced
+                          .map(
+                            (ev, i) => `
+                        <button class="seq-card-btn placed" data-remove-story="${ev.order}" title="Klik untuk membatalkan">
+                          <span class="seq-num-badge">${i + 1}</span>
+                          <span class="seq-card-icon">${ev.icon}</span>
+                          <span>${ev.shortTitle}</span>
+                          <span style="margin-left:auto; font-size:0.85rem;">✕</span>
+                        </button>
+                      `
+                          )
+                          .join("")
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+              <button class="game-btn green" id="btnCheckStory">✅ Cek Urutan</button>
+              <button class="game-btn secondary" id="btnResetStory">🔄 Acak Ulang</button>
+              <button class="game-btn secondary" id="btnBackToRead">📖 Baca Cerita Lagi</button>
+            </div>
+
+            ${
+              fb
+                ? `<div class="feedback-banner ${fb.ok ? "success" : fb.hint ? "info" : "error"}">
+                    <span>${fb.ok ? "🎉" : "💡"}</span><span>${fb.msg}</span>
+                   </div>`
+                : ""
+            }
+          </div>
+        `
+        }
       </section>
     `;
 
-    stage.querySelectorAll("[data-pick-story]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        playSfx("click");
-        const order = Number(btn.dataset.pickStory);
-        const idx = state.storyPool.findIndex((e) => e.order === order);
-        if (idx !== -1) {
-          const [picked] = state.storyPool.splice(idx, 1);
-          state.storyPlaced.push(picked);
-          state.storyFeedback = null;
-          renderSlide15();
-        }
-      });
+    document.getElementById("tabStoryRead").addEventListener("click", () => {
+      playSfx("click");
+      state.storyTab = "read";
+      renderSlide15();
     });
 
-    document.getElementById("btnCheckStory").addEventListener("click", () => {
-      if (state.storyPlaced.length < 5) {
-        playSfx("wrong");
-        state.storyFeedback = { ok: false, msg: "Pilih semua 5 kartu peristiwa terlebih dahulu ya!" };
-        renderSlide15();
-        return;
+    document.getElementById("tabStoryGame").addEventListener("click", () => {
+      playSfx("click");
+      state.storyTab = "game";
+      renderSlide15();
+    });
+
+    if (isReadTab) {
+      stage.querySelectorAll("[data-story-ch]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playSfx("click");
+          state.storyChapter = Number(btn.dataset.storyCh);
+          renderSlide15();
+        });
+      });
+
+      document.getElementById("btnStorySpeak").addEventListener("click", () => {
+        speakText(`${activeEvent.headline}. ${activeEvent.detail}`);
+      });
+
+      const prevCh = document.getElementById("btnStoryPrevCh");
+      if (prevCh) {
+        prevCh.addEventListener("click", () => {
+          if (state.storyChapter > 1) {
+            playSfx("click");
+            state.storyChapter--;
+            renderSlide15();
+          }
+        });
       }
-      const allCorrect = state.storyPlaced.every((ev, idx) => ev.order === idx + 1);
-      if (allCorrect) {
-        playSfx("win");
-        state.storyFeedback = {
-          ok: true,
-          msg: "Hebat! Urutan kisah Pandawa Lima tepat: Perselisihan keluarga → Permainan dadu → Pengasingan → Konflik berlanjut → Bharatayudha."
-        };
-      } else {
-        playSfx("wrong");
+
+      const nextCh = document.getElementById("btnStoryNextCh");
+      if (nextCh) {
+        nextCh.addEventListener("click", () => {
+          if (state.storyChapter < 5) {
+            playSfx("click");
+            state.storyChapter++;
+            renderSlide15();
+          }
+        });
+      }
+
+      const goGame = document.getElementById("btnGoStoryGame");
+      if (goGame) {
+        goGame.addEventListener("click", () => {
+          playSfx("click");
+          state.storyTab = "game";
+          renderSlide15();
+        });
+      }
+    } else {
+      stage.querySelectorAll("[data-pick-story]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playSfx("click");
+          const order = Number(btn.dataset.pickStory);
+          const idx = state.storyPool.findIndex((e) => e.order === order);
+          if (idx !== -1) {
+            const [picked] = state.storyPool.splice(idx, 1);
+            state.storyPlaced.push(picked);
+            state.storyFeedback = null;
+            renderSlide15();
+          }
+        });
+      });
+
+      stage.querySelectorAll("[data-remove-story]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playSfx("click");
+          const order = Number(btn.dataset.removeStory);
+          const idx = state.storyPlaced.findIndex((e) => e.order === order);
+          if (idx !== -1) {
+            const [removed] = state.storyPlaced.splice(idx, 1);
+            state.storyPool.push(removed);
+            state.storyFeedback = null;
+            renderSlide15();
+          }
+        });
+      });
+
+      document.getElementById("btnHintStory").addEventListener("click", () => {
+        playSfx("click");
+        const nextOrder = state.storyPlaced.length + 1;
+        const nextEv = PANDAWA_DATA.storyEvents.find((e) => e.order === nextOrder);
         state.storyFeedback = {
           ok: false,
-          msg: "Urutannya belum tepat. Ayo perhatikan kembali 5 bagian cerita di atas lalu tekan Ulangi!"
+          hint: true,
+          msg: nextEv ? nextEv.tip : "Semua langkah sudah terisi! Tekan Cek Urutan untuk memeriksa."
         };
-      }
-      renderSlide15();
-    });
+        renderSlide15();
+      });
 
-    document.getElementById("btnResetStory").addEventListener("click", () => {
-      playSfx("click");
-      resetStoryGame();
-      renderSlide15();
-    });
+      document.getElementById("btnCheckStory").addEventListener("click", () => {
+        if (state.storyPlaced.length < 5) {
+          playSfx("wrong");
+          state.storyFeedback = { ok: false, msg: "Pilih semua 5 kartu peristiwa terlebih dahulu ya!" };
+          renderSlide15();
+          return;
+        }
+        const allCorrect = state.storyPlaced.every((ev, idx) => ev.order === idx + 1);
+        if (allCorrect) {
+          playSfx("win");
+          state.storyFeedback = {
+            ok: true,
+            msg: "Hebat! Urutan kisah Pandawa Lima tepat: Perselisihan keluarga → Permainan dadu → Pengasingan → Konflik berlanjut → Bharatayudha."
+          };
+        } else {
+          playSfx("wrong");
+          state.storyFeedback = {
+            ok: false,
+            msg: "Belum tepat. Klik kartu di sebelah kanan jika ingin menukarnya, atau klik Baca Cerita Lagi."
+          };
+        }
+        renderSlide15();
+      });
+
+      document.getElementById("btnResetStory").addEventListener("click", () => {
+        playSfx("click");
+        resetStoryGame();
+        renderSlide15();
+      });
+
+      document.getElementById("btnBackToRead").addEventListener("click", () => {
+        playSfx("click");
+        state.storyTab = "read";
+        renderSlide15();
+      });
+    }
   }
 
   function renderSlide16() {

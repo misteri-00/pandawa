@@ -213,28 +213,43 @@ const PANDAWA_DATA = {
   storyEvents: [
     {
       order: 1,
+      icon: "🏰",
       shortTitle: "Perselisihan keluarga",
-      detail: "Pandawa dan Kurawa merupakan dua kelompok saudara dalam keluarga besar kerajaan."
+      headline: "Awal Mula di Kerajaan",
+      detail: "Pandawa dan Kurawa merupakan dua kelompok saudara dalam keluarga besar kerajaan.",
+      tip: "Petunjuk: Cerita dimulai dari hubungan keluarga Pandawa dan Kurawa di kerajaan."
     },
     {
       order: 2,
-      shortTitle: "Perselisihan kekuasaan & permainan dadu",
-      detail: "Muncul perselisihan karena keinginan menguasai kerajaan. Dalam permainan dadu, Pandawa mengalami kekalahan."
+      icon: "🎲",
+      shortTitle: "Permainan dadu",
+      headline: "Kalah Bermain Dadu",
+      detail: "Muncul perselisihan karena keinginan menguasai kerajaan. Dalam permainan dadu, Pandawa mengalami kekalahan.",
+      tip: "Petunjuk: Setelah berselisih soal kekuasaan, mereka mengikuti permainan dadu."
     },
     {
       order: 3,
+      icon: "🌲",
       shortTitle: "Masa pengasingan",
-      detail: "Karena kalah dalam permainan dadu, Pandawa harus meninggalkan kerajaan dan menjalani masa pengasingan dengan tetap bersatu."
+      headline: "Pergi ke Pengasingan",
+      detail: "Karena kalah dalam permainan dadu, Pandawa harus meninggalkan kerajaan dan menjalani masa pengasingan dengan tetap bersatu.",
+      tip: "Petunjuk: Akibat kalah bermain dadu, Pandawa harus meninggalkan kerajaan."
     },
     {
       order: 4,
+      icon: "⚖️",
       shortTitle: "Konflik berlanjut",
-      detail: "Setelah masa pengasingan berakhir, perselisihan antara Pandawa dan Kurawa belum terselesaikan."
+      headline: "Perselisihan Belum Selesai",
+      detail: "Setelah masa pengasingan berakhir, perselisihan antara Pandawa dan Kurawa belum terselesaikan.",
+      tip: "Petunjuk: Setelah masa pengasingan selesai, masalah ternyata belum berakhir."
     },
     {
       order: 5,
+      icon: "🛡️",
       shortTitle: "Bharatayudha",
-      detail: "Konflik kemudian berkembang menjadi perang besar yang dikenal sebagai Bharatayudha."
+      headline: "Perang Besar Bharatayudha",
+      detail: "Konflik kemudian berkembang menjadi perang besar yang dikenal sebagai Bharatayudha.",
+      tip: "Petunjuk: Peristiwa terakhir adalah perang besar Bharatayudha."
     }
   ],
 
