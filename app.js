@@ -363,11 +363,24 @@
             alt="Petualangan Mengenal Pandawa Lima"
           />
 
-          <img
-            class="cover-group-img"
-            src="images/LimaKesatriaCilikNusantara.png"
-            alt="Lima Kesatria Cilik Nusantara - Pandawa Lima"
-          />
+          <div class="cover-group-wrap">
+            <img
+              class="cover-group-img"
+              src="images/LimaKesatriaCilikNusantara.png"
+              alt="Lima Kesatria Cilik Nusantara - Pandawa Lima"
+            />
+            <div class="cover-names-row">
+              ${PANDAWA_DATA.characters
+                .map(
+                  (c) => `
+                <button class="cover-char-name" data-hero-preview="${c.id}" title="Klik untuk menyapa ${c.name}">
+                  ${c.name}
+                </button>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
 
           <div class="plaque-kelompok">
             <span class="plaque-main">Kelompok 7</span>
@@ -384,6 +397,15 @@
     document.getElementById("btnCoverStart").addEventListener("click", () => goToSlide(2));
     document.getElementById("btnCoverAudio").addEventListener("click", () => {
       speakText(PANDAWA_DATA.slidesMeta[0].narration);
+    });
+
+    stage.querySelectorAll("[data-hero-preview]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const hero = PANDAWA_DATA.characters.find((c) => c.id === el.dataset.heroPreview);
+        if (!hero) return;
+        playSfx("click");
+        speakText(`Halo! Aku ${hero.name}. Aku dikenal ${hero.shortTrait}.`);
+      });
     });
   }
 

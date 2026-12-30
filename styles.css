@@ -213,36 +213,74 @@ h1, h2, h3, .font-display {
 
 .cover-title-board {
   position: absolute;
-  top: 1.5%;
+  top: 1%;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
-  width: 48%;
+  width: 44%;
   aspect-ratio: 2172 / 724;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.32));
 }
 
-.cover-group-img {
+.cover-group-wrap {
   position: absolute;
-  top: 25%;
+  top: 22%;
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
-  height: 56%;
+  height: 51%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.cover-group-img {
+  height: 88%;
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.36));
 }
 
+.cover-names-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  width: 96%;
+  margin-top: -4px;
+  z-index: 4;
+}
+
+.cover-char-name {
+  background: linear-gradient(180deg, #6d360f 0%, #4b2307 100%);
+  color: var(--gold-bright);
+  border: 2px solid var(--wood-gold);
+  border-radius: 999px;
+  padding: 3px 6px;
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(0.7rem, min(1.15vw, 1.95vh), 0.98rem);
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.cover-char-name:hover {
+  transform: translateY(-2px);
+  background: var(--wood-mid);
+}
+
 .plaque-kelompok {
   position: absolute;
-  bottom: 24%;
+  bottom: 16.5%;
   left: 50%;
   transform: translateX(-50%);
   z-index: 4;
-  width: 23%;
+  width: 21%;
   aspect-ratio: 1141 / 397;
   height: auto;
   background-image: url("images/02_Papan_Kelompok.png");
@@ -251,13 +289,13 @@ h1, h2, h3, .font-display {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 3.5%;
+  padding: 0 3.2%;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.32));
 }
 
 .plaque-kelompok .plaque-main {
   font-family: "Fredoka", sans-serif;
-  font-size: clamp(0.85rem, min(1.8vw, 3.1vh), 1.5rem);
+  font-size: clamp(0.8rem, min(1.6vw, 2.7vh), 1.35rem);
   font-weight: 700;
   color: var(--wood-dark);
   line-height: 1;
@@ -266,11 +304,11 @@ h1, h2, h3, .font-display {
 
 .btn-mulai-img {
   position: absolute;
-  bottom: 2.5%;
+  bottom: 1.5%;
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
-  width: 26%;
+  width: 23.5%;
   aspect-ratio: 794 / 347;
   height: auto;
   border: none;
@@ -1642,6 +1680,7 @@ h1, h2, h3, .font-display {
     gap: 8px;
   }
   .cover-title-board,
+  .cover-group-wrap,
   .cover-group-img,
   .plaque-kelompok,
   .btn-mulai-img {
@@ -1649,9 +1688,12 @@ h1, h2, h3, .font-display {
     transform: none;
   }
   .cover-title-board { width: 88vw; }
+  .cover-group-wrap { width: 94vw; height: auto; }
   .cover-group-img { width: 92vw; height: auto; }
-  .plaque-kelompok { width: 58vw; margin-top: -18px; }
-  .btn-mulai-img { width: 64vw; }
+  .cover-names-row { width: 100%; gap: 4px; margin-top: 2px; }
+  .cover-char-name { font-size: 0.72rem; padding: 3px 4px; }
+  .plaque-kelompok { width: 54vw; margin-top: 2px; }
+  .btn-mulai-img { width: 60vw; }
   .btn-mulai-img:hover,
   .btn-mulai-img:active { transform: scale(1.03); }
   .menu-grid { grid-template-columns: 1fr; max-width: 340px; }
