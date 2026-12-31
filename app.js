@@ -693,7 +693,7 @@
         </div>
 
         <p style="margin:0 0 8px; font-weight:700;">
-          Pandawa Lima yaiku limang sedulur ing crita Mahabharata lan pewayangan. Saben tokoh nduweni sipat lan kabisan beda-beda kanggo saling nglengkapi.
+          Pandawa Lima yaiku sebutan kanggo limang sedulur ing crita Mahabharata lan pewayangan. Jenenge yaiku <strong>Yudistira, Bima, Arjuna, Nakula, lan Sadewa</strong>. Saben tokoh nduweni sipat lan kabisan sing beda. Bedane kuwi ndadekake dheweke bisa padha nglengkapi.
         </p>
 
         <div class="pandawa-lineup">
