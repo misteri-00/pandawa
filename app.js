@@ -726,7 +726,7 @@
         state.selectedHeroCard = card.dataset.selectHero;
         const hero = PANDAWA_DATA.characters.find((c) => c.id === state.selectedHeroCard);
         if (hero) {
-          speakText(`${hero.name}. ${hero.orderLabel}. Sipate ${hero.shortTrait}.`);
+          speakText(`${hero.name} (${hero.otherName}). ${hero.orderLabel}, sipate ${hero.traitsText}`);
         }
         renderSlide7();
       });
