@@ -93,7 +93,7 @@
       if (Ctx) audioCtx = new Ctx();
     }
     if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
+      audioCtx.resume().catch(() => { });
     }
     return audioCtx;
   }
@@ -163,7 +163,7 @@
     }
     bgmAudio.volume = state.isSpeaking ? BGM_VOLUME_DUCKED : BGM_VOLUME_NORMAL;
     if (bgmAudio.paused) {
-      bgmAudio.play().catch(() => {});
+      bgmAudio.play().catch(() => { });
     }
   }
 
@@ -320,11 +320,11 @@
     return `
       <div class="subnav-pills">
         ${items
-          .map(
-            (it) =>
-              `<button class="subnav-pill ${it.id === activeSlide ? "active" : ""}" data-goto="${it.id}">${it.label}</button>`
-          )
-          .join("")}
+        .map(
+          (it) =>
+            `<button class="subnav-pill ${it.id === activeSlide ? "active" : ""}" data-goto="${it.id}">${it.label}</button>`
+        )
+        .join("")}
       </div>
     `;
   }
@@ -387,14 +387,14 @@
             />
             <div class="cover-names-row">
               ${PANDAWA_DATA.characters
-                .map(
-                  (c) => `
+        .map(
+          (c) => `
                 <button class="cover-char-name" data-hero-preview="${c.id}" title="Klik untuk menyapa ${c.name}">
                   ${c.name}
                 </button>
               `
-                )
-                .join("")}
+        )
+        .join("")}
             </div>
           </div>
 
@@ -433,16 +433,16 @@
 
         <div class="menu-grid">
           ${PANDAWA_DATA.menuButtons
-            .map((btn) => {
-              const visited = state.visitedSlides.has(btn.slideId);
-              return `
+        .map((btn) => {
+          const visited = state.visitedSlides.has(btn.slideId);
+          return `
                 <button class="menu-img-btn" data-goto="${btn.slideId}" aria-label="${btn.alt}">
                   <img src="${btn.image}" alt="${btn.alt}" />
                   ${visited ? '<span class="menu-visited-badge">✓ Dibuka</span>' : ""}
                 </button>
               `;
-            })
-            .join("")}
+        })
+        .join("")}
         </div>
 
         <div class="menu-quick-strip">
@@ -479,15 +479,15 @@
 
         <div class="guide-list">
           ${items
-            .map(
-              (it) => `
+        .map(
+          (it) => `
             <div class="guide-item">
               <div class="guide-icon">${it.icon}</div>
               <div>${it.text}</div>
             </div>
           `
-            )
-            .join("")}
+        )
+        .join("")}
         </div>
 
         <div class="feedback-banner info">
@@ -558,17 +558,15 @@
               </div>
             </div>
 
-            ${
-              ans
-                ? `<div class="feedback-banner success">
-                    🌟 <span>${
-                      ans === "pernah"
-                        ? "Apik banget! Kowe wis tau ndeleng pagelaran wayang. Ayo saiki ngenal limang tokoh Pandawa Lima!"
-                        : "Ora apa-apa! Dina iki awake dhewe bakal ngenal pagelaran wayang lan crita Pandawa Lima bebarengan."
-                    }</span>
+            ${ans
+        ? `<div class="feedback-banner success">
+                    🌟 <span>${ans === "pernah"
+          ? "Apik banget! Kowe wis tau ndeleng pagelaran wayang. Ayo saiki ngenal limang tokoh Pandawa Lima!"
+          : "Ora apa-apa! Dina iki awake dhewe bakal ngenal pagelaran wayang lan crita Pandawa Lima bebarengan."
+        }</span>
                    </div>`
-                : ""
-            }
+        : ""
+      }
           </div>
         </div>
       </section>
@@ -605,9 +603,9 @@
         <h3 style="margin:0 0 8px; color:var(--wood-dark);">🎯 Tujuan Pembelajaran</h3>
         <div class="tujuan-grid">
           ${PANDAWA_DATA.tujuanPembelajaran
-            .map((t, idx) => {
-              const unlocked = idx < count;
-              return `
+        .map((t, idx) => {
+          const unlocked = idx < count;
+          return `
                 <div class="tujuan-card ${unlocked ? "" : "locked"}" data-tujuan-idx="${idx}">
                   <div class="tujuan-num">${idx + 1}</div>
                   <div style="font-size:1.3rem;">${unlocked ? t.icon : "🔒"}</div>
@@ -616,8 +614,8 @@
                   </div>
                 </div>
               `;
-            })
-            .join("")}
+        })
+        .join("")}
         </div>
       </section>
     `;
@@ -671,14 +669,14 @@
             ${renderWayangSvg(state.activeWayangPart)}
             <div class="hotspot-row">
               ${PANDAWA_DATA.wayangParts
-                .map(
-                  (p) => `
+        .map(
+          (p) => `
                 <button class="hotspot-btn ${p.id === state.activeWayangPart ? "active" : ""}" data-wayang-part="${p.id}">
                   ${p.title}
                 </button>
               `
-                )
-                .join("")}
+        )
+        .join("")}
             </div>
           </div>
         </div>
@@ -712,8 +710,8 @@
 
         <div class="pandawa-lineup">
           ${PANDAWA_DATA.characters
-            .map(
-              (c) => `
+        .map(
+          (c) => `
             <div class="pandawa-card ${c.id === selected.id ? "selected" : ""}" data-select-hero="${c.id}">
               <img src="${c.image}" alt="${c.name}" />
               <h3>${c.order}. ${c.name}</h3>
@@ -721,8 +719,8 @@
               <span class="trait-chip">${c.shortTrait}</span>
             </div>
           `
-            )
-            .join("")}
+        )
+        .join("")}
         </div>
 
         <div class="feedback-banner info" style="margin-top:14px; justify-content:space-between; flex-wrap:wrap;">
@@ -807,9 +805,9 @@
           <div class="ftree-children-row">
             <div class="ftree-branch-group left ${kuntiActive ? "lit" : "dim"}">
               ${PANDAWA_DATA.characters
-                .slice(0, 3)
-                .map(
-                  (c) => `
+        .slice(0, 3)
+        .map(
+          (c) => `
                 <div class="ftree-child-col">
                   <span class="ftree-child-stem"></span>
                   <div class="ftree-person ftree-child">
@@ -818,15 +816,15 @@
                   </div>
                 </div>
               `
-                )
-                .join("")}
+        )
+        .join("")}
             </div>
 
             <div class="ftree-branch-group right ${madrimActive ? "lit" : "dim"}">
               ${PANDAWA_DATA.characters
-                .slice(3, 5)
-                .map(
-                  (c) => `
+        .slice(3, 5)
+        .map(
+          (c) => `
                 <div class="ftree-child-col">
                   <span class="ftree-child-stem"></span>
                   <div class="ftree-person ftree-child">
@@ -835,8 +833,8 @@
                   </div>
                 </div>
               `
-                )
-                .join("")}
+        )
+        .join("")}
             </div>
           </div>
         </div>
@@ -869,21 +867,20 @@
           <strong>💬 Ayo Berpikir: ${hero.question.prompt}</strong>
           <div class="mini-options">
             ${hero.question.options
-              .map(
-                (opt, idx) => `
+          .map(
+            (opt, idx) => `
               <button class="game-btn secondary" data-char-opt="${idx}">${opt.text}</button>
             `
-              )
-              .join("")}
+          )
+          .join("")}
           </div>
-          ${
-            fb
-              ? `<div class="feedback-banner ${fb.isCorrect ? "success" : "error"}">
+          ${fb
+          ? `<div class="feedback-banner ${fb.isCorrect ? "success" : "error"}">
                   <span>${fb.isCorrect ? "✅" : "💡"}</span>
                   <span>${fb.feedback}</span>
                  </div>`
-              : ""
-          }
+          : ""
+        }
         </div>
       `;
     } else if (hero.horseInfo) {
@@ -892,11 +889,10 @@
           <strong>🐎 Keahlian Khusus Nakula</strong>
           <p style="margin:6px 0 10px;">Klik tombol ilustrasi kuda di bawah untuk melihat keterangan keterampilan Nakula!</p>
           <button class="game-btn" id="btnNakulaHorse">🐎 Lihat Keterampilan Merawat Kuda</button>
-          ${
-            state.nakulaHorseShown
-              ? `<div class="feedback-banner success"><span>🐴</span><span>${hero.horseInfo}</span></div>`
-              : ""
-          }
+          ${state.nakulaHorseShown
+          ? `<div class="feedback-banner success"><span>🐴</span><span>${hero.horseInfo}</span></div>`
+          : ""
+        }
         </div>
       `;
     }
@@ -970,16 +966,16 @@
 
         <div class="pandawa-lineup">
           ${PANDAWA_DATA.characters
-            .map(
-              (c) => `
+        .map(
+          (c) => `
             <div class="pandawa-card">
               <img src="${c.image}" alt="${c.name}" />
               <h3>${c.name}</h3>
               <span class="trait-chip">${c.shortTrait}</span>
             </div>
           `
-            )
-            .join("")}
+        )
+        .join("")}
         </div>
 
         <div class="feedback-banner info" style="margin-top:16px; justify-content:space-between; flex-wrap:wrap;">
@@ -1015,20 +1011,19 @@
           </div>
         </div>
 
-        ${
-          isReadTab
-            ? `
+        ${isReadTab
+        ? `
           <div class="story-stepper">
             ${PANDAWA_DATA.storyEvents
-              .map(
-                (ev) => `
+          .map(
+            (ev) => `
               <button class="story-step-pill ${ev.order === chIdx ? "active" : ""}" data-story-ch="${ev.order}">
                 <span>${ev.icon}</span>
                 <span>Babak ${ev.order}</span>
               </button>
             `
-              )
-              .join("")}
+          )
+          .join("")}
           </div>
 
           <div class="story-reader-card">
@@ -1041,11 +1036,10 @@
                 <button class="game-btn secondary" id="btnStorySpeak">🔊 Bacakan Babak Ini</button>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                   <button class="game-btn secondary" id="btnStoryPrevCh" ${chIdx === 1 ? "disabled" : ""}>⬅️ Babak Sebelumnya</button>
-                  ${
-                    chIdx < 5
-                      ? `<button class="game-btn" id="btnStoryNextCh">Babak Berikutnya ➡️</button>`
-                      : `<button class="game-btn green" id="btnGoStoryGame">🧩 Mulai Susun Urutan ➡️</button>`
-                  }
+                  ${chIdx < 5
+          ? `<button class="game-btn" id="btnStoryNextCh">Babak Berikutnya ➡️</button>`
+          : `<button class="game-btn green" id="btnGoStoryGame">🧩 Mulai Susun Urutan ➡️</button>`
+        }
                 </div>
               </div>
             </div>
@@ -1055,7 +1049,7 @@
             💡 <span><strong>Pesan Cerita:</strong> Kisah ini mengingatkan kita bahwa keserakahan, ketidakadilan, dan perselisihan dapat membawa banyak kesulitan.</span>
           </div>
         `
-            : `
+        : `
           <div class="sequence-builder">
             <div class="seq-guide-bar">
               <span><strong>Cara Bermain:</strong> Klik kartu pilihan di kiri sesuai urutan cerita (1 → 5). Jika salah, klik kartu di sebelah kanan untuk mengembalikannya.</span>
@@ -1066,32 +1060,30 @@
               <div class="seq-col-box">
                 <strong>📦 Pilihan Peristiwa (Klik untuk memilih):</strong>
                 <div class="seq-list">
-                  ${
-                    state.storyPool.length === 0
-                      ? '<span class="seq-empty-note">Semua kartu sudah dipindahkan ke urutan! Tekan <strong>Cek Urutan</strong> di bawah.</span>'
-                      : state.storyPool
-                          .map(
-                            (ev) => `
+                  ${state.storyPool.length === 0
+          ? '<span class="seq-empty-note">Semua kartu sudah dipindahkan ke urutan! Tekan <strong>Cek Urutan</strong> di bawah.</span>'
+          : state.storyPool
+            .map(
+              (ev) => `
                         <button class="seq-card-btn" data-pick-story="${ev.order}">
                           <span class="seq-card-icon">${ev.icon}</span>
                           <span>${ev.shortTitle}</span>
                         </button>
                       `
-                          )
-                          .join("")
-                  }
+            )
+            .join("")
+        }
                 </div>
               </div>
 
               <div class="seq-col-box">
                 <strong>📋 Urutan Ceritamu (Klik untuk batal):</strong>
                 <div class="seq-list">
-                  ${
-                    state.storyPlaced.length === 0
-                      ? '<span class="seq-empty-note">Belum ada yang dipilih. Mulai dari peristiwa ke-1 ya!</span>'
-                      : state.storyPlaced
-                          .map(
-                            (ev, i) => `
+                  ${state.storyPlaced.length === 0
+          ? '<span class="seq-empty-note">Belum ada yang dipilih. Mulai dari peristiwa ke-1 ya!</span>'
+          : state.storyPlaced
+            .map(
+              (ev, i) => `
                         <button class="seq-card-btn placed" data-remove-story="${ev.order}" title="Klik untuk membatalkan">
                           <span class="seq-num-badge">${i + 1}</span>
                           <span class="seq-card-icon">${ev.icon}</span>
@@ -1099,9 +1091,9 @@
                           <span style="margin-left:auto; font-size:0.85rem;">✕</span>
                         </button>
                       `
-                          )
-                          .join("")
-                  }
+            )
+            .join("")
+        }
                 </div>
               </div>
             </div>
@@ -1112,16 +1104,15 @@
               <button class="game-btn secondary" id="btnBackToRead">📖 Baca Cerita Lagi</button>
             </div>
 
-            ${
-              fb
-                ? `<div class="feedback-banner ${fb.ok ? "success" : fb.hint ? "info" : "error"}">
+            ${fb
+          ? `<div class="feedback-banner ${fb.ok ? "success" : fb.hint ? "info" : "error"}">
                     <span>${fb.ok ? "🎉" : "💡"}</span><span>${fb.msg}</span>
                    </div>`
-                : ""
-            }
+          : ""
+        }
           </div>
         `
-        }
+      }
       </section>
     `;
 
@@ -1275,16 +1266,16 @@
 
         <div class="nilai-grid">
           ${PANDAWA_DATA.nilaiKeteladanan
-            .map(
-              (n) => `
+        .map(
+          (n) => `
             <div class="nilai-card ${n.id === active.id ? "active" : ""}" data-nilai="${n.id}">
               <div style="font-size:1.5rem;">${n.icon}</div>
               <h4>${n.title}</h4>
               <p style="margin:0; font-size:0.9rem; font-weight:700;">${n.desc}</p>
             </div>
           `
-            )
-            .join("")}
+        )
+        .join("")}
         </div>
 
         <div class="feedback-banner info" style="margin-top:14px; justify-content:space-between; flex-wrap:wrap;">
@@ -1330,15 +1321,15 @@
           <div class="match-col">
             <strong>1. Tokoh Pandawa Lima</strong>
             ${PANDAWA_DATA.characters
-              .map((c) => {
-                const assigned = state.matchAssignments[c.id];
-                let statusCls = "";
-                if (state.matchFeedback) {
-                  statusCls = assigned === c.shortTrait ? "correct" : "wrong";
-                } else if (state.matchSelectedHero === c.id) {
-                  statusCls = "selected";
-                }
-                return `
+        .map((c) => {
+          const assigned = state.matchAssignments[c.id];
+          let statusCls = "";
+          if (state.matchFeedback) {
+            statusCls = assigned === c.shortTrait ? "correct" : "wrong";
+          } else if (state.matchSelectedHero === c.id) {
+            statusCls = "selected";
+          }
+          return `
                   <div class="match-hero-row ${statusCls}" data-match-hero="${c.id}">
                     <div class="match-hero-info">
                       <img src="${c.image}" alt="${c.name}" />
@@ -1352,16 +1343,16 @@
                     </div>
                   </div>
                 `;
-              })
-              .join("")}
+        })
+        .join("")}
           </div>
 
           <div class="match-col">
             <strong>2. Kartu Sifat / Ciri</strong>
             ${state.matchTraitsOrder
-              .map((tr) => {
-                const isUsed = usedLabels.has(tr.label);
-                return `
+        .map((tr) => {
+          const isUsed = usedLabels.has(tr.label);
+          return `
                   <button
                     class="trait-bank-btn"
                     draggable="${!isUsed}"
@@ -1371,8 +1362,8 @@
                     🏷️ ${tr.label}
                   </button>
                 `;
-              })
-              .join("")}
+        })
+        .join("")}
 
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
               <button class="game-btn" id="btnCheckMatch">✅ CEK JAWABAN</button>
@@ -1382,13 +1373,12 @@
           </div>
         </div>
 
-        ${
-          fb
-            ? `<div class="feedback-banner ${fb.ok ? "success" : "error"}">
+        ${fb
+        ? `<div class="feedback-banner ${fb.ok ? "success" : "error"}">
                 <span>${fb.ok ? "🎉" : "💡"}</span><span>${fb.msg}</span>
                </div>`
-            : ""
-        }
+        : ""
+      }
       </section>
     `;
 
@@ -1496,41 +1486,39 @@
 
         <div class="quiz-options-grid">
           ${qObj.options
-            .map((opt, optIdx) => {
-              let cls = "";
-              if (submitted) {
-                if (optIdx === qObj.correct) cls = "opt-correct";
-                else if (optIdx === selected) cls = "opt-wrong";
-              }
-              return `
+        .map((opt, optIdx) => {
+          let cls = "";
+          if (submitted) {
+            if (optIdx === qObj.correct) cls = "opt-correct";
+            else if (optIdx === selected) cls = "opt-wrong";
+          }
+          return `
                 <button class="quiz-opt-btn ${cls}" data-quiz-opt="${optIdx}" ${submitted ? "disabled" : ""}>
                   <span class="opt-letter">${letters[optIdx]}</span>
                   <span>${opt}</span>
                 </button>
               `;
-            })
-            .join("")}
+        })
+        .join("")}
         </div>
 
-        ${
-          submitted
-            ? `<div class="feedback-banner ${selected === qObj.correct ? "success" : "error"}">
+        ${submitted
+        ? `<div class="feedback-banner ${selected === qObj.correct ? "success" : "error"}">
                 <span>${selected === qObj.correct ? "🎉" : "💡"}</span>
                 <div>
                   <strong>${selected === qObj.correct ? "Hebat! Jawabanmu benar." : "Belum tepat. Ayo coba ingat kembali materi yang sudah dipelajari."}</strong>
                   <div>${qObj.explanation}</div>
                 </div>
                </div>`
-            : ""
-        }
+        : ""
+      }
 
         <div style="display:flex; justify-content:space-between; margin-top:16px; flex-wrap:wrap; gap:10px;">
           <button class="game-btn secondary" id="btnQuizPrev" ${idx === 0 ? "disabled" : ""}>⬅️ Soal Sebelumnya</button>
-          ${
-            idx < total - 1
-              ? `<button class="game-btn" id="btnQuizNext">Soal Berikutnya ➡️</button>`
-              : `<button class="game-btn green" id="btnQuizFinish">🏆 Lihat Hasil Evaluasi</button>`
-          }
+          ${idx < total - 1
+        ? `<button class="game-btn" id="btnQuizNext">Soal Berikutnya ➡️</button>`
+        : `<button class="game-btn green" id="btnQuizFinish">🏆 Lihat Hasil Evaluasi</button>`
+      }
         </div>
       </section>
     `;
@@ -1776,7 +1764,14 @@
     if (!Number.isNaN(target)) goToSlide(target);
   });
 
-  // Initial render
+  // Initial render (dukung ?slide=1..20 untuk akses langsung / screenshot)
+  const urlSlide = Number(new URLSearchParams(window.location.search).get("slide"));
+  if (urlSlide >= 1 && urlSlide <= 20) {
+    state.currentSlide = urlSlide;
+    state.visitedSlides.add(urlSlide);
+    if (urlSlide === 15) resetStoryGame();
+    if (urlSlide === 17) resetMatchingGame();
+  }
   render();
   updateMusicBtnUI();
 
