@@ -524,23 +524,23 @@
         <div class="two-col">
           <div class="wayang-stage-box">
             ${renderWayangSvg("kelir")}
-            <p style="margin:10px 0 0; font-size:0.92rem;">Ilustrasi pertunjukan wayang kulit, dalang, dan kelir</p>
+            <p style="margin:10px 0 0; font-size:0.92rem;">Gambar pagelaran wayang kulit, dhalang, lan kelir</p>
           </div>
 
           <div class="info-box">
-            <p><strong>Perhatikan gambar pertunjukan wayang di samping!</strong></p>
+            <p><strong>Gatekna gambar pagelaran wayang ing sisih kiwa!</strong></p>
             <ul class="teladan-list">
-              <li>Pernahkah kalian melihat pertunjukan wayang?</li>
-              <li>Di manakah kalian pernah melihatnya?</li>
-              <li>Menurut kalian, siapa yang menggerakkan tokoh-tokoh wayang?</li>
-              <li>Apa yang dapat kita pelajari dari sebuah cerita?</li>
+              <li>Apa kowe tau ndeleng pagelaran wayang?</li>
+              <li>Ing endi kowe tau ndeleng pagelaran kasebut?</li>
+              <li>Miturut panemumu, sapa sing ngobahake tokoh-tokoh wayang?</li>
+              <li>Apa sing bisa disinaoni saka sawijining crita?</li>
             </ul>
 
             <div style="margin-top:14px;">
-              <p style="margin:0 0 8px; font-weight:800;">Apakah kamu pernah melihat pertunjukan wayang?</p>
+              <p style="margin:0 0 8px; font-weight:800;">Apa kowe tau ndeleng pagelaran wayang?</p>
               <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <button class="game-btn ${ans === "pernah" ? "green" : ""}" data-apersepsi="pernah">🙋 Pernah</button>
-                <button class="game-btn secondary ${ans === "belum" ? "green" : ""}" data-apersepsi="belum">👀 Belum pernah</button>
+                <button class="game-btn ${ans === "pernah" ? "green" : ""}" data-apersepsi="pernah">🙋 Tau</button>
+                <button class="game-btn secondary ${ans === "belum" ? "green" : ""}" data-apersepsi="belum">👀 Durung tau</button>
               </div>
             </div>
 
@@ -549,8 +549,8 @@
                 ? `<div class="feedback-banner success">
                     🌟 <span>${
                       ans === "pernah"
-                        ? "Keren! Kamu sudah pernah melihat pertunjukan wayang. Yuk kita kenali lebih dekat tokoh Pandawa Lima!"
-                        : "Tidak apa-apa! Hari ini kita akan mengenal pertunjukan wayang dan kisah seru Pandawa Lima bersama-sama."
+                        ? "Apik banget! Kowe wis tau ndeleng pagelaran wayang. Ayo saiki ngenal limang tokoh Pandawa Lima!"
+                        : "Ora apa-apa! Dina iki awake dhewe bakal ngenal pagelaran wayang lan crita Pandawa Lima bebarengan."
                     }</span>
                    </div>`
                 : ""
@@ -641,10 +641,10 @@
         <div class="two-col">
           <div class="info-box">
             <p style="margin-top:0; font-weight:700;">
-              <strong>Wayang</strong> merupakan salah satu seni pertunjukan tradisional Indonesia yang menyampaikan cerita melalui tokoh-tokoh wayang.
+              <strong>Wayang</strong> minangka salah sawijining seni pagelaran tradhisional Indonesia sing nyritakake lakon liwat tokoh-tokoh wayang.
             </p>
             <p style="font-weight:700;">
-              Wayang tidak hanya menjadi hiburan. Ceritanya juga dapat menyampaikan pesan tentang kehidupan, seperti <strong>kejujuran, keberanian, tanggung jawab, dan kerja sama</strong>.
+              Wayang ora mung kanggo hiburan. Critane uga menehi piwulang urip, kayata <strong>jujur, wani, tanggung jawab, lan kerja bareng</strong>.
             </p>
 
             <div class="feedback-banner info" style="flex-direction:column; align-items:flex-start;">
@@ -693,7 +693,7 @@
         </div>
 
         <p style="margin:0 0 8px; font-weight:700;">
-          Pandawa Lima adalah lima bersaudara yang dikenal dalam kisah Mahabharata dan cerita pewayangan. Mereka mempunyai sifat dan kemampuan berbeda untuk saling melengkapi.
+          Pandawa Lima yaiku limang sedulur ing crita Mahabharata lan pewayangan. Saben tokoh nduweni sipat lan kabisan beda-beda kanggo saling nglengkapi.
         </p>
 
         <div class="pandawa-lineup">
@@ -713,9 +713,9 @@
 
         <div class="feedback-banner info" style="margin-top:14px; justify-content:space-between; flex-wrap:wrap;">
           <div>
-            <strong>${selected.name} (${selected.otherName}):</strong> ${selected.orderLabel}, bersifat ${selected.traitsText}
+            <strong>${selected.name} (${selected.otherName}):</strong> ${selected.orderLabel}, sipate ${selected.traitsText}
           </div>
-          <button class="game-btn" data-goto="${8 + selected.order}">Pelajari ${selected.name} ➡️</button>
+          <button class="game-btn" data-goto="${8 + selected.order}">Sinau ${selected.name} ➡️</button>
         </div>
       </section>
     `;
@@ -739,9 +739,9 @@
     const madrimActive = p === "pandu" || p === "madrim";
 
     const infoMap = {
-      pandu: "Prabu Pandu adalah ayah dari kelima Pandawa (Yudistira, Bima, Arjuna, Nakula, dan Sadewa).",
-      kunti: "Dewi Kunti adalah ibu dari tiga Pandawa tertua: Yudistira, Bima, dan Arjuna.",
-      madrim: "Dewi Madrim adalah ibu dari si kembar: Nakula dan Sadewa."
+      pandu: "Prabu Pandu yaiku bapake limang Pandawa (Yudistira, Bima, Arjuna, Nakula, lan Sadewa).",
+      kunti: "Dewi Kunti yaiku ibune telung Pandawa: Yudistira, Bima, lan Arjuna.",
+      madrim: "Dewi Madrim yaiku ibune sedulur kembar: Nakula lan Sadewa."
     };
 
     stage.innerHTML = `
@@ -829,7 +829,7 @@
 
         <div class="feedback-banner info" style="margin-top:12px;">
           <span>👨‍👩‍👦‍👦</span>
-          <span><strong>${infoMap[p] || infoMap.pandu}</strong> Walaupun berbeda ibu, kelimanya hidup rukun dan saling membantu.</span>
+          <span><strong>${infoMap[p] || infoMap.pandu}</strong> Sanajan ibune beda, limang sedulur iki urip rukun lan padha tulung-tinulung.</span>
         </div>
       </section>
     `;
@@ -909,9 +909,9 @@
             </div>
 
             <div class="info-box">
-              <p style="margin:0 0 6px;"><strong>Sifat utama:</strong> ${hero.traitsText}</p>
-              <p style="margin:0 0 8px;"><strong>Peran & ciri:</strong> ${hero.role}</p>
-              <strong>Teladan untuk kita:</strong>
+              <p style="margin:0 0 6px;"><strong>Sipat utama:</strong> ${hero.traitsText}</p>
+              <p style="margin:0 0 8px;"><strong>Peran &amp; ciri:</strong> ${hero.role}</p>
+              <strong>Tuladha kanggo awake dhewe:</strong>
               <ul class="teladan-list">
                 ${hero.teladan.map((t) => `<li>${t}</li>`).join("")}
               </ul>
@@ -970,9 +970,9 @@
 
         <div class="feedback-banner info" style="margin-top:16px; justify-content:space-between; flex-wrap:wrap;">
           <span>
-            🤝 <strong>Pesan penting:</strong> Perbedaan bukan alasan untuk saling merendahkan. Jika saling menghargai, membantu, dan bekerja sama, pekerjaan akan terasa lebih mudah!
+            🤝 <strong>Piwulang penting:</strong> Bedane saben wong dudu alasan kanggo ngremehake. Yen padha ngajeni, tetulung, lan kerja bareng, pakaryan bakal luwih gampang!
           </span>
-          <button class="game-btn" data-goto="17">🎮 Uji di Permainan Cocokkan!</button>
+          <button class="game-btn" data-goto="17">🎮 Ayo Dolanan Cocokna!</button>
         </div>
       </section>
     `;
@@ -1662,7 +1662,7 @@
         </div>
 
         <p style="font-size:1.1rem; font-weight:800; color:var(--wood-dark); margin:8px 0 14px;">
-          “Berbeda kemampuan, tetap saling menghargai dan bekerja sama.”
+          “Beda kabisan, tetep padha ngajeni lan kerja bareng.”
         </p>
 
         <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
