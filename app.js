@@ -197,8 +197,10 @@
     utter.pitch = 1.04;
 
     const voices = window.speechSynthesis.getVoices();
-    const idVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("id"));
-    if (idVoice) utter.voice = idVoice;
+    const jvOrIdVoice =
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("jv")) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("id"));
+    if (jvOrIdVoice) utter.voice = jvOrIdVoice;
 
     utter.onstart = () => {
       state.isSpeaking = true;
@@ -404,7 +406,7 @@
         const hero = PANDAWA_DATA.characters.find((c) => c.id === el.dataset.heroPreview);
         if (!hero) return;
         playSfx("click");
-        speakText(`Halo! Aku ${hero.name}. Aku dikenal ${hero.shortTrait}.`);
+        speakText(`Sugeng rawuh! Aku ${hero.name}. Aku dikenal ${hero.shortTrait}.`);
       });
     });
   }
@@ -724,7 +726,7 @@
         state.selectedHeroCard = card.dataset.selectHero;
         const hero = PANDAWA_DATA.characters.find((c) => c.id === state.selectedHeroCard);
         if (hero) {
-          speakText(`${hero.name}. ${hero.orderLabel}. Sifatnya ${hero.shortTrait}.`);
+          speakText(`${hero.name}. ${hero.orderLabel}. Sipate ${hero.shortTrait}.`);
         }
         renderSlide7();
       });

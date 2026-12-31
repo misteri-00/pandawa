@@ -1,5 +1,5 @@
-// Data lengkap Media Pembelajaran Interaktif: Petualangan Mengenal Pandawa Lima
-// Bersumber dari Isi_Lengkap_Media_Interaktif_Pandawa_Lima.docx
+// Data lengkap Media Pembelajaran Interaktif: Petualangan Ngerteni Pandawa Lima
+// Naskah narasi lan materi dipadukan saking Materi_Pandawa_Lima_Basa_Jawa.docx
 
 const PANDAWA_DATA = {
   characters: [
@@ -8,28 +8,28 @@ const PANDAWA_DATA = {
       order: 1,
       name: "Yudistira",
       otherName: "Puntadewa",
-      title: "Saudara Tertua yang Bijaksana",
+      title: "Sedulur Mbarep sing Wicaksana",
       image: "images/01_Yudistira.png",
       mother: "Dewi Kunti",
-      orderLabel: "Saudara pertama atau tertua",
-      keywords: ["JUJUR", "SABAR", "BIJAKSANA", "ADIL"],
-      shortTrait: "Jujur dan bijaksana",
-      traitsText: "jujur, sabar, bijaksana, dan berusaha bersikap adil.",
-      role: "sering menjadi pemimpin dan mempertimbangkan keputusan bagi saudara-saudaranya.",
-      attributeLabel: "Simbol: Kitab Kebijaksanaan",
+      orderLabel: "Sedulur kapisan utawa paling tuwa (mbarep)",
+      keywords: ["JUJUR", "SABAR", "WICAKSANA", "ADIL"],
+      shortTrait: "Jujur lan wicaksana",
+      traitsText: "jujur, sabar, wicaksana, lan ngupaya tumindak adil.",
+      role: "kerep dadi pemimpin lan nimbang-nimbang keputusan kanggo para sedulure.",
+      attributeLabel: "Simbol: Kitab Kawicaksanan",
       teladan: [
-        "Berkata jujur meskipun melakukan kesalahan.",
-        "Berpikir sebelum mengambil keputusan.",
-        "Mendengarkan pendapat orang lain.",
-        "Bersikap adil kepada teman."
+        "Ngomong jujur sanajan wis nindakake kaluputan.",
+        "Mikir dhisik sadurunge njupuk keputusan.",
+        "Ngrungokake panemune wong liya.",
+        "Tumindak adil marang kanca."
       ],
       narration:
-        "Yudistira adalah saudara tertua Pandawa. Ia juga dikenal dengan nama Puntadewa. Yudistira digambarkan sebagai tokoh yang jujur, sabar, dan bijaksana. Ia berusaha mengambil keputusan dengan mempertimbangkan keadaan. Dari Yudistira, kita belajar untuk berkata jujur, bersikap adil, dan tidak terburu-buru ketika mengambil keputusan.",
+        "Yudistira yaiku sedulur paling tuwa ing Pandawa. Dheweke uga dikenal kanthi jeneng Puntadewa. Yudistira digambarake minangka tokoh sing jujur, sabar, lan wicaksana. Dheweke ngupaya njupuk keputusan kanthi nimbang kahanan. Saka Yudistira, awake dhewe sinau supaya tansah jujur, tumindak adil, lan ora kesusu nalika njupuk keputusan.",
       question: {
-        prompt: "Jika kamu tidak sengaja merusakkan pensil teman, sikap jujur apa yang harus kamu lakukan?",
+        prompt: "Yen kowe ora sengaja ngrusak potlot duweke kanca, tumindak jujur apa sing kudu koklakoni?",
         options: [
-          { text: "Mengaku dan meminta maaf", isCorrect: true, feedback: "Hebat! Mengaku dan meminta maaf adalah wujud sikap jujur dan bertanggung jawab seperti Yudistira." },
-          { text: "Menyembunyikannya diam-diam", isCorrect: false, feedback: "Belum tepat. Menyembunyikan kesalahan bukan sikap jujur. Ayo berani berkata jujur dan meminta maaf!" }
+          { text: "Ngakoni lan njaluk ngapura", isCorrect: true, feedback: "Apik! Ngakoni lan njaluk ngapura iku wujud sikap jujur lan tanggung jawab kaya Yudistira." },
+          { text: "Ndhelikake meneng-menengan", isCorrect: false, feedback: "Durung trep. Ndhelikake kaluputan dudu sikap jujur. Ayo wani ngakoni lan njaluk ngapura!" }
         ]
       }
     },
@@ -38,28 +38,28 @@ const PANDAWA_DATA = {
       order: 2,
       name: "Bima",
       otherName: "Werkudara",
-      title: "Kuat dan Pemberani",
+      title: "Kuwat lan Wani",
       image: "images/02_Bima.png",
       mother: "Dewi Kunti",
-      orderLabel: "Saudara kedua",
-      keywords: ["KUAT", "BERANI", "TEGAS", "PANTANG MENYERAH"],
-      shortTrait: "Kuat dan pemberani",
-      traitsText: "kuat, berani, tegas, dan pantang menyerah.",
-      role: "dikenal memiliki kekuatan besar dan menggunakan senjata gada.",
-      attributeLabel: "Senjata: Gada Rujakpala",
+      orderLabel: "Sedulur nomer loro",
+      keywords: ["KUWAT", "WANI", "TEGAS", "ORA GAMPANG NYERAH"],
+      shortTrait: "Kuwat lan wani",
+      traitsText: "kuwat, wani, tegas, lan ora gampang nyerah.",
+      role: "dikenal nduweni kekuwatan gedhe lan nggunakake gaman gada.",
+      attributeLabel: "Gaman: Gada Rujakpala",
       teladan: [
-        "Berani membela hal yang benar.",
-        "Membantu orang yang membutuhkan.",
-        "Tidak mudah menyerah saat belajar.",
-        "Menggunakan kemampuan untuk kebaikan, bukan menyakiti orang lain."
+        "Wani mbela tumindak sing bener.",
+        "Nulung wong sing mbutuhake pitulungan.",
+        "Ora gampang nyerah nalika sinau.",
+        "Nggunakake kabisan kanggo tumindak becik, dudu kanggo nglarani wong liya."
       ],
       narration:
-        "Bima adalah saudara kedua Pandawa. Ia juga dikenal dengan nama Werkudara. Bima memiliki tubuh yang kuat dan dikenal pemberani serta tegas. Dalam cerita wayang, Bima sering digambarkan membawa senjata gada. Kekuatan Bima mengajarkan kita bahwa kemampuan harus digunakan untuk melindungi dan membantu, bukan untuk menyakiti.",
+        "Bima yaiku sedulur nomer loro ing Pandawa. Dheweke uga dikenal kanthi jeneng Werkudara. Bima nduweni awak sing kuwat lan dikenal wani uga tegas. Ing crita wayang, Bima kerep digambarake nggawa gaman gada. Kekuwatane Bima mulangake marang awake dhewe yen kabisan kudu digunakake kanggo njaga lan nulungi, dudu kanggo nglarani wong liya.",
       question: {
-        prompt: "Temanmu diejek oleh siswa lain. Apa tindakan berani yang tepat?",
+        prompt: "Kancamu diece dening siswa liyane. Tumindak wani apa sing trep?",
         options: [
-          { text: "Membantu teman dan meminta bantuan guru jika diperlukan", isCorrect: true, feedback: "Benar sekali! Keberanian digunakan untuk membela dan menolong teman dengan cara yang baik." },
-          { text: "Ikut mengejek atau membalas dengan memukul", isCorrect: false, feedback: "Belum tepat. Kekuatan dan keberanian tidak boleh dipakai untuk menyakiti orang lain." }
+          { text: "Nulungi kanca lan njaluk pitulungan marang guru yen dibutuhake", isCorrect: true, feedback: "Bener banget! Sikap wani digunakake kanggo mbela lan nulungi kanca kanthi cara sing becik." },
+          { text: "Melu ngece utawa mbales nggebug", isCorrect: false, feedback: "Durung trep. Kekuwatan lan keberanian ora kena dienggo nglarani wong liya." }
         ]
       }
     },
@@ -68,28 +68,28 @@ const PANDAWA_DATA = {
       order: 3,
       name: "Arjuna",
       otherName: "Janaka",
-      title: "Tekun dan Terampil",
+      title: "Tekun lan Trampil",
       image: "images/03_Arjuna.png",
       mother: "Dewi Kunti",
-      orderLabel: "Saudara ketiga",
-      keywords: ["TEKUN", "CERDAS", "TERAMPIL", "KONSENTRASI"],
-      shortTrait: "Tekun dan terampil memanah",
-      traitsText: "tekun, cerdas, terampil, dan mampu berkonsentrasi.",
-      role: "dikenal sangat terampil dalam memanah. Senjata yang dikenal dalam kisah pewayangan: Pasopati.",
-      attributeLabel: "Keahlian: Memanah (Panah Pasopati)",
+      orderLabel: "Sedulur nomer telu",
+      keywords: ["TEKUN", "PINTER", "TRAMPIL", "KONSENTRASI"],
+      shortTrait: "Tekun lan trampil manah",
+      traitsText: "tekun, pinter, trampil, lan bisa konsentrasi.",
+      role: "dikenal trampil banget ing babagan manah. Gaman sing dikenal ing pewayangan: Pasopati.",
+      attributeLabel: "Kabisan: Manah (Panah Pasopati)",
       teladan: [
-        "Rajin berlatih untuk meningkatkan kemampuan.",
-        "Fokus ketika belajar.",
-        "Tidak mudah putus asa.",
-        "Menggunakan keterampilan untuk hal yang bermanfaat."
+        "Rajin latihan supaya kabisan saya apik.",
+        "Fokus nalika sinau.",
+        "Ora gampang putus asa.",
+        "Nggunakake katrampilan kanggo perkara sing migunani."
       ],
       narration:
-        "Arjuna adalah saudara ketiga Pandawa. Ia dikenal sebagai pemanah yang sangat terampil. Kemampuan Arjuna tidak diperoleh begitu saja, tetapi melalui latihan dan ketekunan. Dari Arjuna, kita belajar bahwa kemampuan akan berkembang jika kita mau berusaha, berlatih, dan berkonsentrasi.",
+        "Arjuna yaiku sedulur nomer telu ing Pandawa. Dheweke dikenal minangka pemanah sing trampil banget. Kabisan Arjuna ora dumadakan diduweni, nanging amarga latihan lan sregep. Saka Arjuna, awake dhewe sinau yen kabisan bakal saya maju yen gelem usaha, latihan, lan konsentrasi.",
       question: {
-        prompt: "Apa yang perlu dilakukan agar semakin mahir membaca?",
+        prompt: "Apa sing kudu ditindakake supaya saya lancar maca?",
         options: [
-          { text: "Rajin berlatih setiap hari", isCorrect: true, feedback: "Tepat sekali! Seperti Arjuna yang tekun berlatih memanah, kemampuan membaca juga meningkat jika rajin berlatih." },
-          { text: "Menunggu sampai bisa sendiri tanpa berlatih", isCorrect: false, feedback: "Belum tepat. Kemampuan tidak datang begitu saja tanpa ketekunan dan latihan." }
+          { text: "Sregep latihan saben dina", isCorrect: true, feedback: "Trep banget! Kaya Arjuna sing tekun latihan manah, kabisan maca uga mundhak yen sregep latihan." },
+          { text: "Ngenteni bisa dhewe tanpa latihan", isCorrect: false, feedback: "Durung trep. Kabisan ora teka dhewe tanpa ketekunan lan latihan." }
         ]
       }
     },
@@ -97,54 +97,54 @@ const PANDAWA_DATA = {
       id: "nakula",
       order: 4,
       name: "Nakula",
-      otherName: "Saudara Kembar Sadewa",
-      title: "Rajin dan Setia",
+      otherName: "Sedulur Kembar Sadewa",
+      title: "Rajin lan Setya",
       image: "images/04_Nakula.png",
       mother: "Dewi Madrim",
-      orderLabel: "Saudara keempat (kembaran Sadewa)",
-      keywords: ["SETIA", "RAJIN", "BERTANGGUNG JAWAB"],
-      shortTrait: "Rajin dan setia",
-      traitsText: "setia, rajin, dan bertanggung jawab.",
-      role: "memiliki keahlian dalam merawat dan memahami kuda.",
-      attributeLabel: "Keahlian: Merawat dan memahami kuda",
+      orderLabel: "Sedulur nomer papat (kembare Sadewa)",
+      keywords: ["SETYA", "RAJIN", "TANGGUNG JAWAB"],
+      shortTrait: "Rajin lan setya",
+      traitsText: "setya, rajin, lan tanggung jawab.",
+      role: "nduweni kabisan ing babagan ngrumat lan mangerteni jaran.",
+      attributeLabel: "Kabisan: Ngrumat lan mangerteni jaran",
       teladan: [
-        "Menyelesaikan tugas yang diberikan.",
-        "Menjaga barang milik sendiri dan bersama.",
-        "Menepati janji.",
-        "Membantu keluarga dan teman."
+        "Ngrampungake tugas sing diwenehake.",
+        "Njaga barang duweke dhewe lan barang bebarengan.",
+        "Netepi janji.",
+        "Nulung kulawarga lan kanca."
       ],
       narration:
-        "Nakula adalah saudara keempat Pandawa dan saudara kembar Sadewa. Ia merupakan putra Dewi Madrim. Dalam sejumlah kisah pewayangan, Nakula dikenal memiliki keterampilan merawat kuda. Nakula mengajarkan kita untuk rajin, setia, dan bertanggung jawab terhadap tugas yang diberikan.",
+        "Nakula yaiku sedulur nomer papat ing Pandawa lan sedulur kembare Sadewa. Dheweke putrane Dewi Madrim. Ing sawetara crita pewayangan, Nakula dikenal nduweni kabisan ngrumat jaran. Nakula mulangake marang awake dhewe supaya sregep, setya, lan tanggung jawab marang tugas sing diwenehake.",
       horseInfo:
-        "Dalam sejumlah kisah pewayangan, Nakula dikenal sangat telaten, rajin, dan terampil merawat serta memahami kuda dengan penuh tanggung jawab."
+        "Ing sawetara crita pewayangan, Nakula dikenal telaten, sregep, lan trampil banget ngrumat sarta mangerteni jaran kanthi tanggung jawab."
     },
     {
       id: "sadewa",
       order: 5,
       name: "Sadewa",
-      otherName: "Saudara Kembar Nakula",
-      title: "Cerdas dan Cermat",
+      otherName: "Sedulur Kembar Nakula",
+      title: "Pinter lan Tliti",
       image: "images/05_Sadewa.png",
       mother: "Dewi Madrim",
-      orderLabel: "Saudara kelima atau bungsu (kembaran Nakula)",
-      keywords: ["CERDAS", "TENANG", "CERMAT", "BIJAKSANA"],
-      shortTrait: "Cerdas dan cermat",
-      traitsText: "cerdas, tenang, cermat, dan bijaksana.",
-      role: "dikenal memiliki pengetahuan yang luas dalam sejumlah kisah.",
-      attributeLabel: "Simbol: Gulungan Pengetahuan",
+      orderLabel: "Sedulur nomer lima utawa ragil (kembare Nakula)",
+      keywords: ["PINTER", "TENANG", "TLITI", "WICAKSANA"],
+      shortTrait: "Pinter lan tliti",
+      traitsText: "pinter, tenang, tliti, lan wicaksana.",
+      role: "dikenal nduweni kawruh sing jembar ing sawetara crita.",
+      attributeLabel: "Simbol: Gulungan Kawruh",
       teladan: [
-        "Memeriksa kembali pekerjaan sebelum dikumpulkan.",
-        "Berpikir sebelum bertindak.",
-        "Mendengarkan penjelasan dengan saksama.",
-        "Mencari informasi sebelum menyimpulkan sesuatu."
+        "Mriksa maneh pakaryan sadurunge diklumpukake.",
+        "Mikir dhisik sadurunge tumindak.",
+        "Ngrungokake katrangan kanthi temen.",
+        "Nggoleki informasi sadurunge nggawe dudutan."
       ],
       narration:
-        "Sadewa adalah saudara bungsu Pandawa dan saudara kembar Nakula. Ia dikenal sebagai tokoh yang cerdas, tenang, dan cermat. Sadewa mengajarkan kita untuk berpikir sebelum bertindak dan memeriksa kembali pekerjaan agar tidak melakukan kesalahan.",
+        "Sadewa yaiku sedulur ragil Pandawa lan sedulur kembare Nakula. Dheweke dikenal minangka tokoh sing pinter, tenang, lan tliti. Sadewa mulangake marang awake dhewe supaya mikir sadurunge tumindak lan mriksa maneh pakaryan supaya ora ana kaluputan.",
       question: {
-        prompt: "Apa yang sebaiknya dilakukan sebelum mengumpulkan tugas?",
+        prompt: "Apa sing becik ditindakake sadurunge nglumpukake tugas?",
         options: [
-          { text: "Memeriksa kembali jawaban dengan cermat", isCorrect: true, feedback: "Benar! Sikap cermat seperti Sadewa membantu kita menghindari kesalahan sebelum mengumpulkan tugas." },
-          { text: "Langsung mengumpulkan tanpa dibaca lagi", isCorrect: false, feedback: "Belum tepat. Sebaiknya periksa kembali jawabanmu terlebih dahulu agar lebih teliti." }
+          { text: "Mriksa maneh wangsulane kanthi tliti", isCorrect: true, feedback: "Bener! Sikap tliti kaya Sadewa mbantu awake dhewe ngendhani kaluputan sadurunge nglumpukake tugas." },
+          { text: "Langsung nglumpukake tanpa diwaca maneh", isCorrect: false, feedback: "Durung trep. Becike priksa maneh wangsulanmu dhisik supaya luwih tliti." }
         ]
       }
     }
@@ -162,26 +162,26 @@ const PANDAWA_DATA = {
   ],
 
   slidesMeta: [
-    { id: 1, title: "Sampul", narration: "Selamat datang di Petualangan Mengenal Pandawa Lima! Pada pembelajaran kali ini, kita akan mengenal seni wayang, mengetahui lima tokoh Pandawa, menyimak kisah perjalanan mereka, dan menemukan sikap baik yang dapat kita terapkan dalam kehidupan sehari-hari. Ayo, mulai petualangan kita!" },
-    { id: 2, title: "Menu Utama", narration: "Inilah menu utama media pembelajaran kita. Kalian dapat memilih materi yang ingin dipelajari dengan menekan tombol yang tersedia. Pelajari materi secara berurutan agar lebih mudah memahami kisah Pandawa Lima. Jangan lupa, kalian juga dapat mengulang materi dan mengerjakan permainan serta evaluasi." },
-    { id: 3, title: "Petunjuk Penggunaan Media", narration: "Anak-anak, gunakan media ini dengan mengikuti petunjuk yang tersedia. Kalian dapat membaca materi atau mendengarkan penjelasan melalui tombol suara. Tekan gambar tokoh untuk mengetahui informasi tentang tokoh tersebut. Setelah selesai belajar, jangan lupa mencoba permainan dan mengerjakan evaluasi." },
-    { id: 4, title: "Apersepsi – Ayo Mengamati!", narration: "Sebelum belajar lebih jauh, perhatikan gambar pertunjukan wayang. Apakah kalian pernah melihat pertunjukan seperti ini? Dalam pertunjukan wayang, ada tokoh-tokoh yang dimainkan oleh seorang dalang. Setiap tokoh memiliki nama, watak, dan perannya masing-masing. Hari ini kita akan mengenal lima tokoh yang disebut Pandawa Lima." },
-    { id: 5, title: "Capaian & Tujuan Pembelajaran", narration: "Pada akhir pembelajaran, kalian diharapkan dapat mengenal wayang dan lima tokoh Pandawa. Kalian juga akan belajar memahami kisah mereka, menceritakan kembali peristiwa penting, serta menemukan sikap baik yang dapat dicontoh dalam kehidupan sehari-hari." },
-    { id: 6, title: "Mengenal Wayang", narration: "Wayang merupakan salah satu kekayaan seni budaya Indonesia. Dalam pertunjukan wayang kulit, tokoh-tokoh wayang dimainkan oleh seorang dalang. Dalang menggerakkan tokoh dan menyampaikan dialog sehingga cerita dapat dipahami penonton. Melalui cerita wayang, kita dapat belajar berbagai nilai kehidupan." },
-    { id: 7, title: "Mengenal Pandawa Lima", narration: "Pandawa Lima adalah sebutan untuk lima saudara dalam kisah Mahabharata dan pewayangan. Nama mereka adalah Yudistira, Bima, Arjuna, Nakula, dan Sadewa. Masing-masing memiliki sifat dan kemampuan yang berbeda. Perbedaan tersebut membuat mereka dapat saling melengkapi." },
-    { id: 8, title: "Asal-Usul & Hubungan Keluarga", narration: "Kelima Pandawa merupakan putra Prabu Pandu. Yudistira, Bima, dan Arjuna adalah putra Dewi Kunti. Sementara itu, Nakula dan Sadewa adalah putra Dewi Madrim. Nakula dan Sadewa merupakan saudara kembar. Walaupun memiliki ibu yang berbeda, mereka hidup sebagai saudara dan saling membantu." },
-    { id: 9, title: "Yudistira – Saudara Tertua", narration: "Yudistira adalah saudara tertua Pandawa. Ia juga dikenal dengan nama Puntadewa. Yudistira digambarkan sebagai tokoh yang jujur, sabar, dan bijaksana. Ia berusaha mengambil keputusan dengan mempertimbangkan keadaan. Dari Yudistira, kita belajar untuk berkata jujur, bersikap adil, dan tidak terburu-buru ketika mengambil keputusan." },
-    { id: 10, title: "Bima – Kuat & Pemberani", narration: "Bima adalah saudara kedua Pandawa. Ia juga dikenal dengan nama Werkudara. Bima memiliki tubuh yang kuat dan dikenal pemberani serta tegas. Dalam cerita wayang, Bima sering digambarkan membawa senjata gada. Kekuatan Bima mengajarkan kita bahwa kemampuan harus digunakan untuk melindungi dan membantu, bukan untuk menyakiti." },
-    { id: 11, title: "Arjuna – Tekun & Terampil", narration: "Arjuna adalah saudara ketiga Pandawa. Ia dikenal sebagai pemanah yang sangat terampil. Kemampuan Arjuna tidak diperoleh begitu saja, tetapi melalui latihan dan ketekunan. Dari Arjuna, kita belajar bahwa kemampuan akan berkembang jika kita mau berusaha, berlatih, dan berkonsentrasi." },
-    { id: 12, title: "Nakula – Rajin & Setia", narration: "Nakula adalah saudara keempat Pandawa dan saudara kembar Sadewa. Ia merupakan putra Dewi Madrim. Dalam sejumlah kisah pewayangan, Nakula dikenal memiliki keterampilan merawat kuda. Nakula mengajarkan kita untuk rajin, setia, dan bertanggung jawab terhadap tugas yang diberikan." },
-    { id: 13, title: "Sadewa – Cerdas & Cermat", narration: "Sadewa adalah saudara bungsu Pandawa dan saudara kembar Nakula. Ia dikenal sebagai tokoh yang cerdas, tenang, dan cermat. Sadewa mengajarkan kita untuk berpikir sebelum bertindak dan memeriksa kembali pekerjaan agar tidak melakukan kesalahan." },
-    { id: 14, title: "Berbeda & Saling Melengkapi", narration: "Anak-anak, sekarang kita sudah mengenal kelima Pandawa. Yudistira dikenal jujur dan bijaksana. Bima kuat dan pemberani. Arjuna tekun dan terampil. Nakula rajin dan setia. Sadewa cerdas dan cermat. Mereka memiliki kelebihan masing-masing. Kita juga harus menghargai perbedaan dan bekerja sama dengan teman." },
-    { id: 15, title: "Kisah Perjalanan Pandawa Lima", narration: "Pandawa Lima hidup dalam keluarga besar bersama kelompok Kurawa. Pada awalnya, mereka masih memiliki hubungan sebagai saudara. Namun, muncul perselisihan karena persoalan kekuasaan dan keinginan untuk menguasai kerajaan. Dalam salah satu bagian cerita, Pandawa kalah dalam permainan dadu sehingga harus menjalani masa pengasingan. Selama masa itu, mereka menghadapi banyak tantangan dan berusaha tetap bersatu. Setelah masa pengasingan selesai, perselisihan masih berlanjut dan akhirnya berkembang menjadi perang besar yang disebut Bharatayudha. Cerita ini memiliki beberapa versi, sehingga kita mempelajari garis besarnya saja." },
-    { id: 16, title: "Nilai-Nilai Keteladanan", narration: "Kisah Pandawa memberikan beberapa pelajaran. Kita dapat belajar jujur, berani, bertanggung jawab, bekerja sama, pantang menyerah, dan saling menghargai. Contohnya, kita berkata jujur kepada guru, melaksanakan piket bersama, membantu teman yang kesulitan, dan tidak mengejek teman yang memiliki kemampuan berbeda." },
-    { id: 17, title: "Ayo Bermain!", narration: "Sekarang waktunya bermain! Cocokkan setiap tokoh Pandawa dengan sifat atau ciri yang sesuai. Bacalah pilihan dengan teliti, lalu pasangkan nama tokoh dengan jawabannya. Jika jawaban kalian benar, akan muncul tanda hebat. Jika belum tepat, jangan khawatir, kalian dapat mencoba kembali." },
-    { id: 18, title: "Evaluasi – Kuis Pemahaman", narration: "Ayo uji pemahamanmu! Pilih satu jawaban yang paling tepat. Kerjakan 10 soal dengan teliti. Setiap jawaban benar mendapat 10 poin. Skor tertinggi adalah 100." },
-    { id: 19, title: "Hasil Evaluasi & Refleksi", narration: "Selamat, kalian telah menyelesaikan kuis! Perhatikan nilai yang kalian peroleh. Nilai bukan satu-satunya hal yang penting. Hal yang lebih penting adalah kalian memahami materi dan dapat menerapkan sikap baik dalam kehidupan sehari-hari. Sekarang, pikirkan tokoh yang paling kalian sukai dan sikap baik apa yang ingin kalian contoh." },
-    { id: 20, title: "Profil Penyusun & Penutup", narration: "Demikian petualangan kita mengenal Pandawa Lima. Semoga kalian semakin mengenal wayang sebagai budaya Indonesia dan dapat meneladani sikap baik dari para tokohnya. Ingatlah, setiap orang memiliki kelebihan. Mari saling menghargai, membantu, dan bekerja sama. Terima kasih telah belajar bersama. Sampai jumpa!" }
+    { id: 1, title: "Sampul", narration: "Sugeng rawuh ing Petualangan Ngerteni Pandawa Lima! Ing pasinaon iki, awake dhewe bakal ngenal seni wayang, mangerteni limang tokoh Pandawa, nyemak lelakone, lan nemokake tumindak becik sing bisa ditindakake ing urip saben dina. Ayo, miwiti petualangan iki!" },
+    { id: 2, title: "Menu Utama", narration: "Iki menu utama media pasinaon awake dhewe. Kowe bisa milih materi sing arep disinaoni kanthi mencet tombol sing wis ana. Sinaua materi kanthi urut supaya luwih gampang mangerteni crita Pandawa Lima. Kowe uga bisa mbaleni materi lan nyoba dolanan uga evaluasi." },
+    { id: 3, title: "Pituduh Panggunaan Media", narration: "Bocah-bocah, gunakna media iki kanthi manut pituduh sing wis disedhiyakake. Kowe bisa maca materi utawa ngrungokake katrangan liwat tombol swara. Penceten gambar tokoh kanggo mangerteni katrangan ngenani tokoh kasebut. Yen wis rampung sinau, aja lali nyoba dolanan lan nggarap evaluasi." },
+    { id: 4, title: "Apersepsi – Ayo Ndelok!", narration: "Sadurunge sinau luwih adoh, gatekna gambar pagelaran wayang iki. Apa kowe tau ndeleng pagelaran kaya mangkene? Ing pagelaran wayang, ana tokoh-tokoh sing dimainake dening dhalang. Saben tokoh nduweni jeneng, watak, lan perane dhewe-dhewe. Dina iki awake dhewe bakal ngenal limang tokoh sing diarani Pandawa Lima." },
+    { id: 5, title: "Capaian & Tujuan Pasinaon", narration: "Ing pungkasan pasinaon, kowe diajab bisa ngenal wayang lan limang tokoh Pandawa. Kowe uga bakal sinau mangerteni critane, nyritakake maneh kedadeyan penting, lan nemokake tumindak becik sing bisa ditiru ing urip saben dina." },
+    { id: 6, title: "Ngerteni Wayang", narration: "Wayang minangka salah sawijining kabudayan Indonesia sing kudu dijaga. Ing pagelaran wayang kulit, tokoh-tokoh wayang dimainake dening dhalang. Dhalang ngobahake wayang lan ngucapake pacelathon supaya critane bisa dimangerteni para penonton. Liwat crita wayang, awake dhewe bisa sinau maneka warna piwulang urip." },
+    { id: 7, title: "Ngerteni Pandawa Lima", narration: "Pandawa Lima yaiku sebutan kanggo limang sedulur ing crita Mahabharata lan pewayangan. Jenenge yaiku Yudistira, Bima, Arjuna, Nakula, lan Sadewa. Saben tokoh nduweni sipat lan kabisan sing beda. Bedane kuwi ndadekake dheweke bisa padha nglengkapi." },
+    { id: 8, title: "Asal-Usul & Sesambungan Kulawarga", narration: "Limang Pandawa iku putrane Prabu Pandu. Yudistira, Bima, lan Arjuna iku putrane Dewi Kunti. Dene Nakula lan Sadewa iku putrane Dewi Madrim. Nakula lan Sadewa minangka sedulur kembar. Sanajan ibune beda, dheweke urip minangka sedulur lan padha tulung-tinulung." },
+    { id: 9, title: "Yudistira – Sedulur Mbarep", narration: "Yudistira yaiku sedulur paling tuwa ing Pandawa. Dheweke uga dikenal kanthi jeneng Puntadewa. Yudistira digambarake minangka tokoh sing jujur, sabar, lan wicaksana. Dheweke ngupaya njupuk keputusan kanthi nimbang kahanan. Saka Yudistira, awake dhewe sinau supaya tansah jujur, tumindak adil, lan ora kesusu nalika njupuk keputusan." },
+    { id: 10, title: "Bima – Kuwat & Wani", narration: "Bima yaiku sedulur nomer loro ing Pandawa. Dheweke uga dikenal kanthi jeneng Werkudara. Bima nduweni awak sing kuwat lan dikenal wani uga tegas. Ing crita wayang, Bima kerep digambarake nggawa gaman gada. Kekuwatane Bima mulangake marang awake dhewe yen kabisan kudu digunakake kanggo njaga lan nulungi, dudu kanggo nglarani wong liya." },
+    { id: 11, title: "Arjuna – Tekun & Trampil", narration: "Arjuna yaiku sedulur nomer telu ing Pandawa. Dheweke dikenal minangka pemanah sing trampil banget. Kabisan Arjuna ora dumadakan diduweni, nanging amarga latihan lan sregep. Saka Arjuna, awake dhewe sinau yen kabisan bakal saya maju yen gelem usaha, latihan, lan konsentrasi." },
+    { id: 12, title: "Nakula – Rajin & Setya", narration: "Nakula yaiku sedulur nomer papat ing Pandawa lan sedulur kembare Sadewa. Dheweke putrane Dewi Madrim. Ing sawetara crita pewayangan, Nakula dikenal nduweni kabisan ngrumat jaran. Nakula mulangake marang awake dhewe supaya sregep, setya, lan tanggung jawab marang tugas sing diwenehake." },
+    { id: 13, title: "Sadewa – Pinter & Tliti", narration: "Sadewa yaiku sedulur ragil Pandawa lan sedulur kembare Nakula. Dheweke dikenal minangka tokoh sing pinter, tenang, lan tliti. Sadewa mulangake marang awake dhewe supaya mikir sadurunge tumindak lan mriksa maneh pakaryan supaya ora ana kaluputan." },
+    { id: 14, title: "Beda & Saling Nglengkapi", narration: "Bocah-bocah, saiki awake dhewe wis ngenal limang Pandawa. Yudistira dikenal jujur lan wicaksana. Bima kuwat lan wani. Arjuna tekun lan trampil. Nakula rajin lan setya. Sadewa pinter lan tliti. Dheweke nduweni kaluwihan dhewe-dhewe. Awake dhewe uga kudu ngajeni bedane kanca lan gelem kerja bareng." },
+    { id: 15, title: "Lelakon Pandawa Lima", narration: "Pandawa Lima urip ing kulawarga gedhe bebarengan karo kelompok Kurawa. Wiwitane, dheweke isih nduweni sesambungan minangka sedulur. Nanging, banjur ana pasulayan amarga perkara kuwasa lan pepenginane nguwasani kerajaan. Ing salah siji bagean crita, Pandawa kalah nalika dolanan dadu saengga kudu ngalami masa pangasingan. Sajrone wektu kasebut, dheweke ngadhepi akeh tantangan lan ngupaya tetep rukun. Sawise masa pangasingan rampung, pasulayan isih diterusake lan pungkasane dadi perang gedhe sing diarani Bharatayudha. Crita iki nduweni sawetara versi, mula awake dhewe sinau garis gedhene wae." },
+    { id: 16, title: "Piwulang Becik", narration: "Crita Pandawa menehi sawetara piwulang. Awake dhewe bisa sinau supaya jujur, wani, tanggung jawab, kerja bareng, ora gampang nyerah, lan padha ngajeni. Tuladhane, ngomong jujur marang guru, nindakake piket bebarengan, nulungi kanca sing kangelan, lan ora ngece kanca sing nduweni kabisan beda." },
+    { id: 17, title: "Ayo Dolanan!", narration: "Saiki wayahe dolanan! Cocogna saben tokoh Pandawa karo sipat utawa ciri sing trep. Wacanen pilihan kanthi tliti, banjur pasangna jeneng tokoh karo wangsulane. Yen wangsulanmu bener, bakal katon tandha apik. Yen durung trep, aja kuwatir, kowe bisa nyoba maneh." },
+    { id: 18, title: "Evaluasi – Kuis Pangerten", narration: "Ayo nglunjaki pangertenmu! Pilih siji wangsulan sing paling trep. Garapen 10 pitakon kanthi tliti. Saben wangsulan bener entuk 10 poin. Skor paling dhuwur yaiku 100." },
+    { id: 19, title: "Asil Evaluasi & Refleksi", narration: "Sugeng, kowe wis ngrampungake kuis! Gatekna nilai sing kokoleh. Nilai ora mung siji-sijine perkara sing penting. Sing luwih penting yaiku kowe mangerteni materi lan bisa nindakake tumindak becik ing urip saben dina. Saiki, pikirna tokoh sing paling koksenengi lan tumindak becik apa sing arep koktiru." },
+    { id: 20, title: "Profil Penyusun & Panutup", narration: "Mangkono petualangan awake dhewe nalika ngenal Pandawa Lima. Muga-muga kowe saya ngerti wayang minangka kabudayan Indonesia lan bisa niru tumindak becik saka para tokoh. Elinga, saben wong nduweni kaluwihan dhewe-dhewe. Ayo padha ngajeni, tetulung, lan kerja bareng. Matur nuwun wis sinau bebarengan. Nganti ketemu maneh!" }
   ],
 
   tujuanPembelajaran: [
@@ -196,17 +196,17 @@ const PANDAWA_DATA = {
     {
       id: "wayang",
       title: "Wayang Kulit",
-      desc: "Tokoh wayang dibuat dari kulit yang dibentuk dan dihias dengan ukiran serta warna yang indah."
+      desc: "Tokoh wayang digawe saka kulit sing dibentuk lan dihias nganggo tatahan lan warna sing endah."
     },
     {
       id: "dalang",
-      title: "Dalang",
-      desc: "Dalang adalah orang yang memainkan wayang dan menyampaikan cerita melalui gerakan serta dialog tokoh."
+      title: "Dhalang",
+      desc: "Dhalang yaiku wong sing nglakokake wayang lan nyritakake lakon liwat obahing wayang lan pacelathon para tokoh."
     },
     {
       id: "kelir",
       title: "Kelir",
-      desc: "Kelir adalah layar putih yang digunakan dalam pertunjukan wayang kulit sebagai tempat bayangan wayang."
+      desc: "Kelir yaiku layar putih sing digunakake ing pagelaran wayang kulit minangka papan bayangane wayang."
     }
   ],
 
