@@ -6,6 +6,7 @@
   const state = {
     currentSlide: 1,
     visitedSlides: new Set([1]),
+    navHistory: [],
     sfxEnabled: true,
     musicEnabled: true,
     isSpeaking: false,
@@ -272,10 +273,23 @@
     modalBackdrop.classList.add("hidden");
   }
 
-  function goToSlide(slideId) {
+  function goToSlide(slideId, { isBack = false } = {}) {
     stopNarration();
     playSfx("click");
-    state.currentSlide = Math.max(1, Math.min(20, slideId));
+    const target = Math.max(1, Math.min(20, slideId));
+
+    if (!isBack) {
+      if (target === 1 || target === 2) {
+        state.navHistory = [];
+      } else if (target !== state.currentSlide && state.currentSlide >= 2) {
+        const last = state.navHistory[state.navHistory.length - 1];
+        if (last !== state.currentSlide) {
+          state.navHistory.push(state.currentSlide);
+        }
+      }
+    }
+
+    state.currentSlide = target;
     state.visitedSlides.add(state.currentSlide);
 
     if (state.currentSlide === 15 && state.storyPool.length === 0 && state.storyPlaced.length === 0) {
@@ -1722,7 +1736,14 @@
   // Global Event Listeners
   // ========================================================================
   btnHome.addEventListener("click", () => goToSlide(2));
-  btnPrev.addEventListener("click", () => goToSlide(state.currentSlide - 1));
+  btnPrev.addEventListener("click", () => {
+    if (state.navHistory.length > 0) {
+      const prevSlide = state.navHistory.pop();
+      goToSlide(prevSlide, { isBack: true });
+    } else {
+      goToSlide(state.currentSlide - 1, { isBack: true });
+    }
+  });
   btnNext.addEventListener("click", () => goToSlide(state.currentSlide + 1));
 
   btnNarration.addEventListener("click", () => {
