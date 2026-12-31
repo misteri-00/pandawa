@@ -738,67 +738,98 @@
     const kuntiActive = p === "pandu" || p === "kunti";
     const madrimActive = p === "pandu" || p === "madrim";
 
+    const infoMap = {
+      pandu: "Prabu Pandu adalah ayah dari kelima Pandawa (Yudistira, Bima, Arjuna, Nakula, dan Sadewa).",
+      kunti: "Dewi Kunti adalah ibu dari tiga Pandawa tertua: Yudistira, Bima, dan Arjuna.",
+      madrim: "Dewi Madrim adalah ibu dari si kembar: Nakula dan Sadewa."
+    };
+
     stage.innerHTML = `
       <section class="parchment-board">
         <div class="board-header">
           <div>
             <h1 class="board-title">ASAL-USUL DAN HUBUNGAN KELUARGA</h1>
-            <p class="board-subtitle">Klik nama orang tua untuk menyorot anak-anaknya pada bagan keluarga</p>
+            <p class="board-subtitle">Klik gambar atau nama orang tua untuk menyorot garis keturunannya</p>
           </div>
           ${renderSubnavPills(8)}
         </div>
 
-        <div class="family-tree-wrap">
-          <div class="parents-row">
-            <button class="parent-node ${p === "pandu" ? "active" : ""}" data-parent="pandu">
-              <strong>👑 Prabu Pandu</strong><br />
-              <small>Ayah kelima Pandawa</small>
+        <div class="ftree-board">
+          <!-- Baris Orang Tua -->
+          <div class="ftree-parents-row">
+            <button class="ftree-person ftree-parent ${p === "kunti" ? "active" : ""}" data-parent="kunti">
+              <img src="images/Dewi_Kunti.png" alt="Dewi Kunti" />
+              <span class="ftree-pill">Dewi Kunti</span>
             </button>
-            <button class="parent-node ${p === "kunti" ? "active" : ""}" data-parent="kunti">
-              <strong>🌸 Dewi Kunti</strong><br />
-              <small>Ibu Yudistira, Bima, Arjuna</small>
+
+            <div class="ftree-link-h ${kuntiActive ? "lit" : ""}"></div>
+
+            <button class="ftree-person ftree-parent ${p === "pandu" ? "active" : ""}" data-parent="pandu">
+              <img src="images/Prabu_Pandu.png" alt="Prabu Pandu" />
+              <span class="ftree-pill">Prabu Pandu</span>
             </button>
-            <button class="parent-node ${p === "madrim" ? "active" : ""}" data-parent="madrim">
-              <strong>🌺 Dewi Madrim</strong><br />
-              <small>Ibu Nakula & Sadewa</small>
+
+            <div class="ftree-link-h ${madrimActive ? "lit" : ""}"></div>
+
+            <button class="ftree-person ftree-parent ${p === "madrim" ? "active" : ""}" data-parent="madrim">
+              <img src="images/Dewi_Madrim.png" alt="Dewi Madrim" />
+              <span class="ftree-pill">Dewi Madrim</span>
             </button>
           </div>
 
-          <div class="children-branches">
-            <div class="branch-box ${kuntiActive ? "highlighted" : ""}">
-              <strong>Prabu Pandu + Dewi Kunti</strong>
-              <div class="branch-avatars">
-                ${PANDAWA_DATA.characters
-                  .slice(0, 3)
-                  .map(
-                    (c) => `
-                  <div class="mini-avatar">
-                    <img src="${c.image}" alt="${c.name}" />
-                    <span>${c.name}</span>
-                  </div>
-                `
-                  )
-                  .join("")}
-              </div>
+          <!-- Garis Penghubung Turun ke Dua Cabang Anak -->
+          <div class="ftree-connectors-row">
+            <div class="ftree-drop-col left ${kuntiActive ? "lit" : ""}">
+              <span class="ftree-stem-v"></span>
+              <span class="ftree-bar-3"></span>
             </div>
-
-            <div class="branch-box ${madrimActive ? "highlighted" : ""}">
-              <strong>Prabu Pandu + Dewi Madrim (Kembar)</strong>
-              <div class="branch-avatars">
-                ${PANDAWA_DATA.characters
-                  .slice(3, 5)
-                  .map(
-                    (c) => `
-                  <div class="mini-avatar">
-                    <img src="${c.image}" alt="${c.name}" />
-                    <span>${c.name}</span>
-                  </div>
-                `
-                  )
-                  .join("")}
-              </div>
+            <div class="ftree-drop-col right ${madrimActive ? "lit" : ""}">
+              <span class="ftree-stem-v"></span>
+              <span class="ftree-bar-2"></span>
             </div>
           </div>
+
+          <!-- Baris Anak-Anak Pandawa -->
+          <div class="ftree-children-row">
+            <div class="ftree-branch-group left ${kuntiActive ? "lit" : "dim"}">
+              ${PANDAWA_DATA.characters
+                .slice(0, 3)
+                .map(
+                  (c) => `
+                <div class="ftree-child-col">
+                  <span class="ftree-child-stem"></span>
+                  <div class="ftree-person ftree-child">
+                    <img src="${c.image}" alt="${c.name}" />
+                    <span class="ftree-pill">${c.name}</span>
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+
+            <div class="ftree-branch-group right ${madrimActive ? "lit" : "dim"}">
+              ${PANDAWA_DATA.characters
+                .slice(3, 5)
+                .map(
+                  (c) => `
+                <div class="ftree-child-col">
+                  <span class="ftree-child-stem"></span>
+                  <div class="ftree-person ftree-child">
+                    <img src="${c.image}" alt="${c.name}" />
+                    <span class="ftree-pill">${c.name}</span>
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback-banner info" style="margin-top:12px;">
+          <span>👨‍👩‍👦‍👦</span>
+          <span><strong>${infoMap[p] || infoMap.pandu}</strong> Walaupun berbeda ibu, kelimanya hidup rukun dan saling membantu.</span>
         </div>
       </section>
     `;
